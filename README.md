@@ -86,7 +86,10 @@ A theme does not have to be listed here. [source-template/](source-template/) is
 ### What is published
 
 `https://abhijithvijayan.github.io/opendash-themes/themes/v1/`, and the same
-tree on the OpenDash release mirror (`/themes/v1/`):
+tree on the OpenDash release mirror (`/themes/v1/`). The GitHub Pages site also
+mirrors first-party system pack definitions at `/system/<id>/pack.json`. They
+are not signed gallery entries or rider-selectable themes; OpenDash bundles
+Classic itself.
 
 ```
 index.json            the list, signed

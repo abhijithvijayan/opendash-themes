@@ -21,8 +21,10 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/publish.yml'
       - 'catalog/**'
       - 'packs/**'
+      - 'system/**'
       - 'tool/**'
   workflow_dispatch:
 

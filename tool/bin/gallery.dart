@@ -3,7 +3,7 @@
 //   validate [--published <index.json>]   catalogue, packing, linked fetches, licences
 //   assemble [--published <index.json>]   the same, written to build/
 //   check --opendash <dir>                OpenDash's check and renderer on build/ (OPENDASH_DIR also works)
-//   site [--published <index.json>]       site/themes/v1/ from build/, issued one above the published
+//   site [--published <index.json>]       site/themes/v1/ and site/system/ from build/ and system/
 //   sign                                  index.json.sig (GALLERY_SIGNING_KEY: PEM; GALLERY_PUBLIC_KEY: base64)
 //   key-info                              the public key and space of GALLERY_SIGNING_KEY
 //   unpack <file.odtheme> <dir>           an .odtheme as a source folder (packs/<id>/)
@@ -48,8 +48,9 @@ Future<void> main(List<String> args) async {
         stdout.writeln('every pack passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
       case 'site':
         final p = published();
-        writeSite(readBuild(build), Directory('${build.path}/previews'), Directory('${root.path}/site'), publishedIssued: p.issued);
-        stdout.writeln('site/themes/v1/index.json written, issued ${p.issued + 1}');
+        writeSite(readBuild(build), Directory('${build.path}/previews'), Directory('${root.path}/site'),
+            publishedIssued: p.issued, system: Directory('${root.path}/system'));
+        stdout.writeln('site/themes/v1/ and site/system/ written, issued ${p.issued + 1}');
       case 'sign':
         final pem = Platform.environment['GALLERY_SIGNING_KEY'] ?? '';
         final pub = Platform.environment['GALLERY_PUBLIC_KEY'] ?? '';

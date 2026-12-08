@@ -1,4 +1,5 @@
-// The steps from catalog/ to a signed site/themes/v1/:
+// The steps from catalog/ to a signed site/themes/v1/, with first-party
+// system packs mirrored under site/system/:
 //
 //   assemble  every entry's bytes (hosted: packed; linked: fetched and checked),
 //             its id, version and licence held to the entry, into build/
@@ -151,8 +152,9 @@ Uint8List buildIndex(List<Built> built, {required int publishedIssued, required 
 }
 
 /// Writes site/themes/v1/: index.json, packs/, previews/ (from [previews],
-/// which must hold one per pack).
-void writeSite(List<Built> built, Directory previews, Directory site, {required int publishedIssued}) {
+/// which must hold one per pack), and mirrors [system] under site/system/.
+void writeSite(List<Built> built, Directory previews, Directory site,
+    {required int publishedIssued, Directory? system}) {
   final v1 = Directory('${site.path}/themes/v1');
   if (v1.existsSync()) v1.deleteSync(recursive: true);
   final packs = Directory('${v1.path}/packs')..createSync(recursive: true);
@@ -169,6 +171,28 @@ void writeSite(List<Built> built, Directory previews, Directory site, {required 
     File('${pics.path}/${b.previewFile}').writeAsBytesSync(pngs[b.entry.id]!);
   }
   File('${v1.path}/index.json').writeAsBytesSync(index);
+
+  final systemSite = Directory('${site.path}/system');
+  if (systemSite.existsSync()) systemSite.deleteSync(recursive: true);
+  if (system != null && system.existsSync()) _copyTree(system, systemSite);
+}
+
+void _copyTree(Directory source, Directory destination) {
+  destination.createSync(recursive: true);
+  final prefix = source.path.endsWith(Platform.pathSeparator)
+      ? source.path
+      : '${source.path}${Platform.pathSeparator}';
+  for (final entry in source.listSync(recursive: true, followLinks: false)) {
+    final relative = entry.path.substring(prefix.length);
+    final target = '${destination.path}${Platform.pathSeparator}$relative';
+    if (entry is Directory) {
+      Directory(target).createSync(recursive: true);
+    } else if (entry is File) {
+      final file = File(target);
+      file.parent.createSync(recursive: true);
+      entry.copySync(file.path);
+    }
+  }
 }
 
 /// Signs [site]'s index and checks the signature against [publicKeyB64]
