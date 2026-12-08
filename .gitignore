@@ -2,3 +2,6 @@ build/
 site/
 tool/.dart_tool/
 *.pem
+.DS_Store
+.idea/
+*.iml

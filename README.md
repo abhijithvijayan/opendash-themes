@@ -1,20 +1,85 @@
-# OpenDash themes
+<p align="center">
+  <img src="assets/icon.svg" width="96" height="96" alt="OpenDash icon" />
+</p>
+<h1 align="center">OpenDash Themes</h1>
+<p align="center">The theme gallery for OpenDash, the open-source dashboard for Ola S1 scooters</p>
+<div align="center">
+  <a href="https://github.com/abhijithvijayan/opendash-themes/blob/main/license">
+    <img src="https://img.shields.io/github/license/abhijithvijayan/opendash-themes.svg" alt="LICENSE" />
+  </a>
+  <a href="https://github.com/abhijithvijayan/opendash-themes/actions/workflows/check.yml">
+    <img src="https://github.com/abhijithvijayan/opendash-themes/actions/workflows/check.yml/badge.svg" alt="CHECK" />
+  </a>
+  <a href="https://twitter.com/intent/tweet?text=Check%20out%20OpenDash%20Themes%21%20by%20%40_abhijithv%0A%0AThemes%20for%20the%20open-source%20Ola%20S1%20dashboard%0Ahttps%3A%2F%2Fgithub.com%2Fabhijithvijayan%2Fopendash-themes%0A%0A%23OlaS1Pro%20%23EV">
+     <img src="https://img.shields.io/twitter/url/http/shields.io.svg?style=social" alt="TWEET" />
+  </a>
+</div>
+<h3 align="center">Made by <a href="https://twitter.com/_abhijithv">@abhijithvijayan</a></h3>
+<p align="center">
+  Donate:
+  <a href="https://www.paypal.me/iamabhijithvijayan" target='_blank'><i><b>PayPal</b></i></a>,
+  <a href="https://www.patreon.com/abhijithvijayan" target='_blank'><i><b>Patreon</b></i></a>
+</p>
+<p align="center">
+  <a href='https://www.buymeacoffee.com/abhijithvijayan' target='_blank'>
+    <img height='36' style='border:0px;height:36px;' src='https://bmc-cdn.nyc3.digitaloceanspaces.com/BMC-button-images/custom_images/orange_img.png' border='0' alt='Buy Me a Coffee' />
+  </a>
+</p>
+<hr />
 
-The gallery of theme packs for [OpenDash](https://github.com/abhijithvijayan/opendash),
-the dashboard for the Ola S1 Pro Gen 1 head unit. Riders browse it on the
-scooter (Settings → Display → More themes) and in the OpenDash companion app.
+> **OpenDash is an independent community project. It is not made, endorsed or supported by Ola Electric.** Read the [disclaimer](#disclaimer).
 
-A theme pack is one `.odtheme` file: data drawn by OpenDash, never code.
-OpenDash checks every pack itself, on the scooter, before a rider can try it:
-text and touch sizes, contrast on every palette and picture, colour vision,
-nothing over its safety layers. A pack the check refuses is never drawn.
+## Table of Contents
 
-- **Add a theme:** [CONTRIBUTING.md](CONTRIBUTING.md).
-- **The format:** [docs/format-1.md](docs/format-1.md).
-- **Start from:** [starter/](starter/) (Classic, recoloured).
-- **Run your own source** instead of listing here: [source-template/](source-template/).
+- [What This Is](#what-this-is)
+- [Getting a Theme](#getting-a-theme)
+- [Themes](#themes)
+- [Adding a Theme](#adding-a-theme)
+- [Running Your Own Source](#running-your-own-source)
+- [How It Works](#how-it-works)
+- [Related Projects](#related-projects)
+- [Issues](#issues)
+- [Disclaimer](#disclaimer)
+- [Trademarks](#trademarks)
+- [License](#license)
 
-## What is published
+## What This Is
+
+[OpenDash](https://github.com/abhijithvijayan/opendash) is an open-source dashboard for Ola S1 scooters. This repository is its theme gallery: the list of themes every OpenDash dashboard can browse and install.
+
+A theme is one `.odtheme` file. It is data that OpenDash draws, never code. OpenDash checks every theme itself, on the scooter, before a rider can try it: text and touch sizes, contrast on every palette and picture, colour vision, and nothing drawn over its safety layers. A theme the check refuses is never shown.
+
+## Getting a Theme
+
+- **On the scooter:** Settings → Display → More themes. Tap a theme to get it; it opens for a 30-second try, and you keep it with **Keep**.
+- **From your phone:** the [OpenDash Companion](https://github.com/abhijithvijayan/opendash-companion) app lists the same themes and sends one to the scooter.
+
+Updates are offered, never applied by themselves: a new version opens for a try beside the one you have, and replaces it only when you keep it.
+
+## Themes
+
+| Theme | By | Light and dark |
+|---|---|---|
+| Cockpit | [@Yatinmanjunath8](https://github.com/Yatinmanjunath8) | both |
+
+More of OpenDash's own themes move here as they become theme packs.
+
+## Adding a Theme
+
+Themes are added by pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps and the terms; in short:
+
+- **Start from** [starter/](starter/), and read the format in [docs/format-1.md](docs/format-1.md).
+- **The check runs on your pull request** with OpenDash's own code and posts how your theme looks on both screen sizes, in every palette. The maintainer reviews those pictures, not code.
+- **Your rights:** a theme may be under an open licence, or you may keep your rights and give the gallery permission to share it (see [License](#license)). Every commit is signed off (`git commit -s`).
+- **What is never accepted:** artwork you do not have the rights to, anything from the stock dashboard or another brand, and pictures that look like a warning or a tell-tale.
+
+## Running Your Own Source
+
+A theme does not have to be listed here. [source-template/](source-template/) is a repository to copy that publishes your own signed list of themes; riders add it in the companion app.
+
+## How It Works
+
+### What is published
 
 `https://abhijithvijayan.github.io/opendash-themes/themes/v1/`, and the same
 tree on the OpenDash release mirror (`/themes/v1/`):
@@ -45,7 +110,7 @@ previews/<id>-<v>.png 400x240, the pack as OpenDash draws it parked
   preview only if it hashes to `previewSha256`, so all it reads is covered by
   the signature.
 
-## Layout of this repository
+### Layout of this repository
 
 ```
 catalog/<id>.json     one entry per theme: hosted or linked
@@ -58,9 +123,48 @@ docs/                 the format
 LICENSES/             the gallery licence (draft)
 ```
 
-## Publishing (maintainer)
+### Publishing (maintainer)
 
 A merge to `main` runs `.github/workflows/publish.yml`: assemble, OpenDash's
 check, the site tree, a signature with the key in the protected `gallery`
 environment, checked against the public key OpenDash carries, then GitHub
 Pages.
+
+## Related Projects
+
+- [**OpenDash**](https://github.com/abhijithvijayan/opendash): the dashboard these themes are for
+- [**OpenDash Companion**](https://github.com/abhijithvijayan/opendash-companion): the Android phone app that installs OpenDash and sends themes to it
+
+## Issues
+
+### 🐛 Bugs
+
+A theme that looks wrong on your scooter: file an issue [here](https://github.com/abhijithvijayan/opendash-themes/issues/new) with the theme's name and version, your scooter and its software version (shown in Settings), and a photo if you can.
+
+A problem with OpenDash itself goes to [OpenDash's issues](https://github.com/abhijithvijayan/opendash/issues).
+
+## Disclaimer
+
+The themes here are provided **as is**, without warranty of any kind, and you use them **entirely at your own risk**.
+
+- OpenDash and this gallery are an independent, free and open-source community project. They are not made, endorsed, sponsored or supported by Ola Electric Mobility Ltd. or any of its affiliates.
+- OpenDash checks every theme for readability before it can be shown, but no check can see everything a rider sees. Keep your eyes on the road, and go back to a theme you trust if one is hard to read where you ride.
+- Each theme belongs to its author. The maintainer reviews what is listed here; themes from other sources are not reviewed.
+- The authors and contributors are not liable for any damage, injury, loss, fine, or any other consequence of using a theme.
+
+## Trademarks
+
+Ola, Ola Electric, S1 and S1 Pro are trademarks of their respective owners. They are used here only to say which scooters OpenDash works with. That use does not imply any affiliation with or endorsement by them.
+
+## License
+
+Copyright © Abhijith Vijayan
+
+The tools, workflows, templates and documents in this repository are free software: you can redistribute them and/or modify them under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See the [GNU General Public License](license).
+
+**The themes are not under that licence.** Each theme is under the licence its author chose, named in the theme's `credits.license`:
+
+- an open licence such as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or [CC0](https://creativecommons.org/publicdomain/zero/1.0/); or
+- the [OpenDash Gallery Licence](LICENSES/LicenseRef-OpenDash-Gallery-1.0.txt), for an author who keeps their rights: it lets this gallery, its mirror and the OpenDash apps pass the theme on unchanged, and riders use it. **It is a draft, not yet in force.**
+
+Artwork inside a theme that its author did not make is credited, with its own licence, in the theme's `credits.thirdParty` and in OpenDash under Settings → Licences.
