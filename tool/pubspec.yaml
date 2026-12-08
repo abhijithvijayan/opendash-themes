@@ -1,0 +1,15 @@
+name: opendash_gallery_tool
+description: Packs, checks, indexes and signs the OpenDash theme gallery.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  crypto: ^3.0.7
+  cryptography: ^2.9.0
+  image: ^4.3.0
+
+dev_dependencies:
+  test: ^1.29.0

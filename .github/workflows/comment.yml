@@ -1,0 +1,52 @@
+# Posts the result of Check on its pull request: what was checked, any
+# refusals, and where the rendered scenes are (the run's "scenes" artifact).
+#
+# Runs from main (workflow_run), so it may comment, and therefore touches
+# nothing of the pull request but its summary artifact, read as data: the
+# number must be digits, the body is length-capped text. No checkout, no
+# secret beyond this run's own token.
+name: Comment
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: summary
+          path: _summary
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          PR=$(head -c 12 _summary/pr | tr -cd '0-9')
+          [ -n "$PR" ] || { echo "no pull request number"; exit 1; }
+          {
+            if [ "$CONCLUSION" = success ]; then
+              echo "**Passed OpenDash's check.** Every scene, on both panels and every palette, is in the \`scenes\` artifact of [the run]($RUN_URL)."
+            else
+              echo "**Not passed** ($CONCLUSION). See [the run]($RUN_URL); the scenes drawn so far are in its \`scenes\` artifact."
+            fi
+            echo
+            head -c 6000 _summary/body.md 2>/dev/null
+          } > comment.md
+          gh pr comment "$PR" --repo "$REPO" --body-file comment.md --edit-last --create-if-none

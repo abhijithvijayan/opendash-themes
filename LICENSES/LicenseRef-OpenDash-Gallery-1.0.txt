@@ -1,0 +1,45 @@
+DRAFT: THIS TEXT MUST BE READ BY SOMEONE QUALIFIED (A LAWYER) BEFORE THE GALLERY OPENS. IT IS NOT YET IN FORCE.
+
+OpenDash Gallery Licence 1.0 (LicenseRef-OpenDash-Gallery-1.0)
+
+Copyright (c) the author named in the theme pack's "credits.author".
+
+1. Rights kept. All rights in the theme pack (the .odtheme file, its
+   pictures and its design) are reserved by the author, except as granted
+   below.
+
+2. Grant to the project. The author grants the OpenDash project and its
+   maintainers a non-exclusive, worldwide, royalty-free permission to:
+   (a) host the unmodified theme pack and copies of it (in the opendash-themes
+       repository, on its published site and on any server that mirrors that
+       site);
+   (b) render and show pictures of the theme pack as OpenDash draws it
+       ("previews"), in the gallery, its pull requests, the OpenDash
+       dashboard and the OpenDash companion app;
+   (c) pass the unmodified theme pack to riders, through the gallery's site,
+       its mirrors, the OpenDash companion app and the OpenDash dashboard.
+   OpenDash re-encodes a pack's pictures when it installs it on a scooter;
+   that is part of using the pack, not a modification under this licence.
+
+3. Grant to riders. Anyone who receives the theme pack through the means in
+   section 2 may install it and use it on their own scooter's dashboard.
+   Nothing here permits selling it, or publishing it elsewhere.
+
+4. Removal. The author may ask for the theme pack to be removed from the
+   gallery at any time by opening an issue or pull request in the
+   opendash-themes repository. The project removes it from what the gallery
+   publishes within a reasonable time. Copies already installed on scooters
+   or held on riders' phones may stay and may still be used.
+
+5. The author's promise. By submitting the theme pack the author states that
+   they have the right to grant this licence for all of it, including every
+   picture, and that third-party material in it is credited in
+   "credits.thirdParty" under licences that allow sections 2 and 3.
+
+6. No warranty. The theme pack is provided as is, without warranty of any
+   kind. Neither the author nor the project is liable for any claim arising
+   from its use.
+
+7. Signing off. A Developer Certificate of Origin sign-off on the commit that
+   adds or updates the theme pack is the author's acceptance of this licence
+   for that version.

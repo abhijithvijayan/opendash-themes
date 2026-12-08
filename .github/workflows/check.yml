@@ -1,0 +1,130 @@
+# Checks a pull request: sign-off, licence, the packs (packed, or fetched and
+# verified for a linked entry), OpenDash's own check, and the rendered scenes
+# as an artifact. Posting the result on the pull request is comment.yml's.
+#
+# Why two workflows: this one runs the pull request's own files (its packs,
+# and its copy of tool/) and so runs as `pull_request`, with a read-only token
+# and no secret, never as `pull_request_target`. comment.yml runs afterwards
+# from main with the right to comment, reads only this run's small summary
+# artifact as data, and never checks out the pull request.
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The OpenDash whose check decides. A commit, not a branch: a pull request
+  # is judged by a fixed check, and raising it is a deliberate change here.
+  OPENDASH_REPO: abhijithvijayan/opendash
+  OPENDASH_REF: 0000000000000000000000000000000000000000 # set to the release that carries format 1
+  FLUTTER_VERSION: '3.50.0'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Every commit is signed off by its author
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=0
+          for c in $(git rev-list "$BASE..$HEAD"); do
+            who="$(git log -1 --format='%an <%ae>' "$c")"
+            if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$c" | grep -Fxq "$who"; then
+              echo "::error::$(git log -1 --format='%h %s' "$c"): no 'Signed-off-by: $who'. Commit with git commit -s (CONTRIBUTING.md)."
+              bad=1
+            fi
+          done
+          exit $bad
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Tooling tests
+        working-directory: tool
+        run: |
+          dart pub get
+          dart test
+
+      # The live index: a version may not go down, and a published version
+      # may not change its bytes. None yet (404) is the first publish.
+      - name: Published index
+        run: |
+          STATUS=$(curl --silent --location --output "$RUNNER_TEMP/live.json" --write-out '%{http_code}' \
+            "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/themes/v1/index.json")
+          case "$STATUS" in
+            200) echo "PUBLISHED=--published $RUNNER_TEMP/live.json" >> "$GITHUB_ENV" ;;
+            404) echo "Nothing published yet." ;;
+            *) echo "::error::the published index answered $STATUS"; exit 1 ;;
+          esac
+
+      # Licences, catalogue and packs agree, linked files fetched and verified.
+      - name: Assemble
+        working-directory: tool
+        run: dart run bin/gallery.dart assemble $PUBLISHED
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.OPENDASH_REPO }}
+          ref: ${{ env.OPENDASH_REF }}
+          path: _opendash
+          persist-credentials: false
+
+      - name: OpenDash's check and the scenes
+        working-directory: tool
+        run: |
+          (cd ../_opendash && flutter pub get)
+          dart run bin/gallery.dart check --opendash "$GITHUB_WORKSPACE/_opendash"
+
+      - name: Summary for the comment
+        if: always() && github.event_name == 'pull_request'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          mkdir -p _summary
+          echo "$PR" > _summary/pr
+          {
+            if [ -f build/manifest.json ]; then
+              jq -r '.[] | "- \(.kind) `\(.id)` version \(.version)"' build/manifest.json
+            fi
+            for r in build/render/*/refusals.txt; do
+              [ -s "$r" ] && { echo; echo "Refused ($(basename "$(dirname "$r")")):"; echo '```'; head -c 4000 "$r"; echo '```'; }
+            done
+          } > _summary/body.md || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: summary
+          path: _summary
+          retention-days: 7
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: scenes
+          path: |
+            build/render
+            build/previews
+          if-no-files-found: ignore
+          retention-days: 30

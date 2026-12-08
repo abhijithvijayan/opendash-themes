@@ -1,0 +1,144 @@
+# Builds, signs and publishes the gallery on GitHub Pages:
+#
+#     https://<owner>.github.io/<repo>/themes/v1/index.json (+ .sig, packs/, previews/)
+#
+# Every OpenDash and companion takes the index only if it verifies against
+# the gallery's Ed25519 public key built into them (OpenDash's GALLERY_KEY)
+# and its `issued` is not lower than the one they hold. The private key is
+# the thing to protect:
+#   - GALLERY_SIGNING_KEY (the PEM) is a secret of the "gallery" environment,
+#     which should require a reviewer and allow only main; the public key is
+#     that environment's variable GALLERY_PUBLIC_KEY (base64 of 32 bytes);
+#   - a pull request never reaches this workflow (Check runs there, without
+#     secrets);
+#   - building, signing and deploying are three jobs: "build" runs OpenDash's
+#     check and has no secret; "sign" holds the key and has no Pages rights;
+#     "deploy" has the Pages rights and never sees the key;
+#   - the signature is checked against GALLERY_PUBLIC_KEY before upload.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+      - 'packs/**'
+      - 'tool/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time: `issued` is read from the live index, so a second
+# run must see what the first published.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  OPENDASH_REPO: abhijithvijayan/opendash
+  OPENDASH_REF: 0000000000000000000000000000000000000000 # the same commit as check.yml
+  FLUTTER_VERSION: '3.50.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Published index
+        run: |
+          STATUS=$(curl --silent --location --output "$RUNNER_TEMP/live.json" --write-out '%{http_code}' \
+            "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/themes/v1/index.json")
+          case "$STATUS" in
+            200) echo "PUBLISHED=--published $RUNNER_TEMP/live.json" >> "$GITHUB_ENV" ;;
+            404) echo "Nothing published yet: issued 1." ;;
+            *) echo "::error::the published index answered $STATUS; cannot tell what is published"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.OPENDASH_REPO }}
+          ref: ${{ env.OPENDASH_REF }}
+          path: _opendash
+          persist-credentials: false
+
+      - name: Assemble, check, site
+        working-directory: tool
+        run: |
+          dart pub get
+          dart run bin/gallery.dart assemble $PUBLISHED
+          (cd ../_opendash && flutter pub get)
+          dart run bin/gallery.dart check --opendash "$GITHUB_WORKSPACE/_opendash"
+          dart run bin/gallery.dart site $PUBLISHED
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-unsigned
+          path: site
+          retention-days: 1
+
+  sign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    environment: gallery
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-unsigned
+          path: site
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      # Signs, then verifies against GALLERY_PUBLIC_KEY before writing the
+      # signature: a wrong secret fails here, never on riders' scooters.
+      - name: Sign
+        working-directory: tool
+        env:
+          GALLERY_SIGNING_KEY: ${{ secrets.GALLERY_SIGNING_KEY }}
+          GALLERY_PUBLIC_KEY: ${{ vars.GALLERY_PUBLIC_KEY }}
+        run: |
+          dart pub get
+          dart run bin/gallery.dart sign
+          echo "Published issued $(jq -er .issued ../site/themes/v1/index.json)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: sign
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
