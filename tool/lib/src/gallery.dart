@@ -78,7 +78,7 @@ void writeBuild(List<Built> built, Directory dir) {
     File('${packs.path}/${b.file}').writeAsBytesSync(b.bytes);
   }
   File('${dir.path}/manifest.json').writeAsStringSync(const JsonEncoder.withIndent(' ').convert([
-    for (final b in built) {'kind': b.entry.kind, 'id': b.entry.id, 'version': b.entry.version, 'file': b.file},
+    for (final b in built) {'kind': b.entry.kind, 'id': b.entry.id, 'version': b.entry.version, 'channel': b.entry.channel, 'file': b.file},
   ]));
 }
 
@@ -88,7 +88,7 @@ List<Built> readBuild(Directory dir) {
   return [
     for (final m in list.cast<Map<String, Object?>>())
       () {
-        final e = Entry(kind: m['kind']! as String, id: m['id']! as String, version: m['version']! as int);
+        final e = Entry(kind: m['kind']! as String, id: m['id']! as String, version: m['version']! as int, channel: m['channel'] as String? ?? 'stable');
         final bytes = File('${dir.path}/packs/${m['file']}').readAsBytesSync();
         return Built(e, bytes, holdToEntry(e, bytes));
       }(),
@@ -128,6 +128,7 @@ Map<String, Object?> indexEntry(Built b, String previewSha256) {
     'previewSha256': previewSha256,
     'minOpenDash': b.pack['minOpenDash'] ?? 0,
     'kind': b.entry.kind,
+    if (b.entry.channel != 'stable') 'channel': b.entry.channel,
   };
 }
 

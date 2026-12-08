@@ -61,6 +61,7 @@ Updates are offered, never applied by themselves: a new version opens for a try 
 | Theme | By | Light and dark |
 |---|---|---|
 | Cockpit | [@Yatinmanjunath8](https://github.com/Yatinmanjunath8) | both |
+| Wild Mood (beta) | [@himanshuksr0007](https://github.com/himanshuksr0007) | both |
 
 More of OpenDash's own themes move here as they become theme packs.
 

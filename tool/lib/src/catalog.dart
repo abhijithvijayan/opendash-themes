@@ -8,6 +8,9 @@
 //           the author keeps the file in their own releases; the gallery
 //           fetches it, checks it is those bytes, and serves its own copy
 //
+// Either kind may say `"channel": "beta"`: shown only to riders on OpenDash's
+// beta channel. Without it, `stable`.
+//
 // Any other kind (`paid` is reserved) is skipped, never an error: a newer
 // catalogue must not break an older tool.
 
@@ -15,6 +18,7 @@ import 'dart:convert';
 import 'dart:io';
 
 const knownKinds = {'hosted', 'linked'};
+const knownChannels = {'stable', 'beta'};
 
 final idPattern = RegExp(r'^[a-z][a-z0-9-]{2,23}$');
 final shaPattern = RegExp(r'^[0-9a-f]{64}$');
@@ -30,8 +34,11 @@ class CatalogError implements Exception {
 }
 
 class Entry {
-  const Entry({required this.kind, required this.id, required this.version, this.url, this.sha256, this.bytes});
+  const Entry({required this.kind, required this.id, required this.version, this.url, this.sha256, this.bytes, this.channel = 'stable'});
   final String kind, id;
+
+  /// `stable` or `beta`.
+  final String channel;
   final int version;
 
   /// Linked only.
@@ -57,18 +64,20 @@ Entry? readEntry(String fileName, String text) {
   if (id is! String || !idPattern.hasMatch(id)) throw CatalogError('$fileName: "id" must match ${idPattern.pattern}');
   if (fileName != '$id.json') throw CatalogError('$fileName: the file must be named $id.json');
   if (version is! int || version < 1) throw CatalogError('$fileName: "version" must be a whole number from 1');
-  final allowed = kind == 'hosted' ? {'kind', 'id', 'version'} : {'kind', 'id', 'version', 'url', 'sha256', 'bytes'};
+  final allowed = kind == 'hosted' ? {'kind', 'id', 'version', 'channel'} : {'kind', 'id', 'version', 'url', 'sha256', 'bytes', 'channel'};
   for (final k in j.keys) {
     if (!allowed.contains(k)) throw CatalogError('$fileName: unknown key "$k" for a $kind entry');
   }
-  if (kind == 'hosted') return Entry(kind: kind, id: id, version: version);
+  final channel = j['channel'] ?? 'stable';
+  if (channel is! String || !knownChannels.contains(channel)) throw CatalogError('$fileName: "channel" is "stable" or "beta"');
+  if (kind == 'hosted') return Entry(kind: kind, id: id, version: version, channel: channel);
   final url = j['url'], sha = j['sha256'], bytes = j['bytes'];
   if (url is! String || !linkedUrlPattern.hasMatch(url)) {
     throw CatalogError('$fileName: "url" must be an https GitHub release file ending .odtheme');
   }
   if (sha is! String || !shaPattern.hasMatch(sha)) throw CatalogError('$fileName: "sha256" must be 64 lower-case hex');
   if (bytes != null && (bytes is! int || bytes < 1)) throw CatalogError('$fileName: "bytes" must be a positive whole number');
-  return Entry(kind: kind, id: id, version: version, url: url, sha256: sha, bytes: bytes as int?);
+  return Entry(kind: kind, id: id, version: version, url: url, sha256: sha, bytes: bytes as int?, channel: channel);
 }
 
 /// Every entry in [dir] (catalog/), sorted by id, and the files skipped for
