@@ -60,10 +60,13 @@ Updates are offered, never applied by themselves: a new version opens for a try 
 
 | Theme | By | Light and dark |
 |---|---|---|
+| Apex | [@hrishiuttekar](https://github.com/hrishiuttekar) | both |
+| Pulse, Ember, Blades, Ribbon, Terrain | [@Nivas001](https://github.com/Nivas001) | both |
 | Cockpit | [@Yatinmanjunath8](https://github.com/Yatinmanjunath8) | both |
 | Wild Mood (beta) | [@himanshuksr0007](https://github.com/himanshuksr0007) | both |
 
-More of OpenDash's own themes move here as they become theme packs.
+Every theme OpenDash ships, except Classic, is published here; OpenDash also carries them, so they work with no network.
+
 
 ## Adding a Theme
 

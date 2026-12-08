@@ -24,7 +24,7 @@ env:
   # The OpenDash whose check decides. A commit, not a branch: a pull request
   # is judged by a fixed check, and raising it is a deliberate change here.
   OPENDASH_REPO: abhijithvijayan/opendash
-  OPENDASH_REF: e32633123faeb81da9bc2bfa6c4d82bb18da64d8 # OpenDash main with theme packs, format 1
+  OPENDASH_REF: d0e5334c5c556550b65914889c765d82747a1a8c # OpenDash main with theme packs, format 1
   FLUTTER_VERSION: '3.50.0'
 
 jobs:
