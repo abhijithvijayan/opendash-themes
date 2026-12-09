@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "wild-mood",
- "version": 1,
+ "version": 2,
  "name": "Wild Mood",
  "blurb": "A wildlife wreath round the speed, on foliage",
  "credits": {
@@ -134,7 +134,8 @@
   }
  },
  "host": {
-  "statusStrip": "bottom",
+  "statusStrip": "top",
+  "quickControls": "topPull",
   "appsEntry": [
    "swipeUp"
   ],
@@ -150,81 +151,6 @@
    90,
    495
   ],
-  "strip": {
-   "clear": true,
-   "onCharging": true,
-   "slots": {
-    "leading": [
-     {
-      "kind": "readout",
-      "bind": "battery.soc",
-      "rect": [
-       8,
-       16,
-       200,
-       40
-      ],
-      "size": 29,
-      "family": "Archivo",
-      "weight": 600,
-      "color": "bone",
-      "align": "left",
-      "lineHeight": 1.12
-     }
-    ],
-    "centre": [
-     {
-      "kind": "readout",
-      "bind": "mode.label",
-      "rect": [
-       0,
-       16,
-       320,
-       40
-      ],
-      "size": 31,
-      "family": "Archivo",
-      "weight": 600,
-      "color": "bone",
-      "align": "center",
-      "lineHeight": 1.12,
-      "when": "riding"
-     },
-     {
-      "kind": "control",
-      "name": "trunkKey",
-      "rect": [
-       62,
-       4,
-       196,
-       64
-      ],
-      "when": "parked",
-      "style": {
-       "foreground": "bone",
-       "radius": 30,
-       "labelSize": 24
-      }
-     },
-     {
-      "kind": "control",
-      "name": "trunkKey",
-      "rect": [
-       62,
-       4,
-       196,
-       64
-      ],
-      "when": "charging",
-      "style": {
-       "foreground": "bone",
-       "radius": 30,
-       "labelSize": 24
-      }
-     }
-    ]
-   }
-  },
   "lock": {
    "layout": "centre",
    "palette": "wild-mood-lock"
@@ -232,6 +158,38 @@
  },
  "dash": {
   "elements": [
+   {
+    "kind": "control",
+    "name": "trunkKey",
+    "rect": [
+     1040,
+     688,
+     200,
+     80
+    ],
+    "when": "parked",
+    "style": {
+     "foreground": "bone",
+     "radius": 30,
+     "labelSize": 24
+    }
+   },
+   {
+    "kind": "control",
+    "name": "trunkKey",
+    "rect": [
+     1040,
+     688,
+     200,
+     80
+    ],
+    "when": "charging",
+    "style": {
+     "foreground": "bone",
+     "radius": 30,
+     "labelSize": 24
+    }
+   },
    {
     "kind": "image",
     "asset": "ride",
@@ -809,6 +767,21 @@
   ]
  },
  "charging": [
+  {
+   "kind": "control",
+   "name": "trunkKey",
+   "rect": [
+    1040,
+    592,
+    200,
+    80
+   ],
+   "style": {
+    "foreground": "bone",
+    "radius": 30,
+    "labelSize": 24
+   }
+  },
   {
    "kind": "image",
    "asset": "charge",
