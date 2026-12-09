@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "apex",
- "version": 1,
+ "version": 2,
  "name": "Apex",
  "blurb": "An orange-on-black race face",
  "credits": {
@@ -2356,7 +2356,7 @@
    "rect": [
     20,
     188.0,
-    620,
+    640,
     300.0
    ],
    "size": 300,
@@ -2365,32 +2365,32 @@
    "color": "charge",
    "align": "right",
    "spacing": -4,
-   "lineHeight": 1.0
-  },
-  {
-   "kind": "readout",
-   "id": "apex-charge-unit",
-   "bind": "charging.tenthSign",
-   "rect": [
-    652,
-    378.0,
-    160,
-    36
-   ],
-   "size": 36,
-   "family": "Barlow Condensed",
-   "weight": 600,
-   "color": "ash",
-   "align": "left",
-   "spacing": 3,
-   "lineHeight": 1.0
+   "lineHeight": 1.0,
+   "suffix": [
+    {
+     "bind": "charging.tenth",
+     "id": "apex-charge-tenth",
+     "size": 300,
+     "color": "charge",
+     "weight": 600,
+     "spacing": -4
+    },
+    {
+     "text": "%",
+     "id": "apex-charge-percent",
+     "size": 36,
+     "color": "ash",
+     "weight": 600,
+     "spacing": 3
+    }
+   ]
   },
   {
    "kind": "readout",
    "bind": "charging.fullWord",
    "rect": [
-    652,
-    422.0,
+    600,
+    133.0,
     160,
     28
    ],
