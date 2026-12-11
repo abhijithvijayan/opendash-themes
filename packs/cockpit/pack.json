@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "cockpit",
- "version": 3,
+ "version": 4,
  "name": "Cockpit",
  "blurb": "Twin chevrons around a big speed",
  "credits": {
@@ -1009,6 +1009,40 @@
    },
    {
     "kind": "readout",
+    "id": "cockpit-nav-mode",
+    "bind": "mode.label",
+    "rect": [
+     508,
+     140,
+     132,
+     36
+    ],
+    "size": 26,
+    "family": "Chakra Petch",
+    "weight": 700,
+    "color": "bone",
+    "align": "center",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "id": "cockpit-nav-battery",
+    "bind": "battery.soc",
+    "rect": [
+     640,
+     140,
+     132,
+     36
+    ],
+    "size": 26,
+    "family": "Chakra Petch",
+    "weight": 700,
+    "color": "bone",
+    "align": "center",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
     "id": "cockpit-speed",
     "bind": "hero.text",
     "rect": [
@@ -1792,40 +1826,6 @@
      "foreground": "bone",
      "rowShape": "slanted"
     }
-   },
-   {
-    "kind": "readout",
-    "id": "cockpit-nav-mode",
-    "bind": "mode.label",
-    "rect": [
-     32,
-     152,
-     200,
-     48
-    ],
-    "size": 32,
-    "family": "Chakra Petch",
-    "weight": 700,
-    "color": "bone",
-    "align": "left",
-    "when": "navActive"
-   },
-   {
-    "kind": "readout",
-    "id": "cockpit-nav-battery",
-    "bind": "battery.soc",
-    "rect": [
-     1032,
-     112,
-     200,
-     48
-    ],
-    "size": 32,
-    "family": "Chakra Petch",
-    "weight": 700,
-    "color": "bone",
-    "align": "right",
-    "when": "navActive"
    }
   ]
  },
