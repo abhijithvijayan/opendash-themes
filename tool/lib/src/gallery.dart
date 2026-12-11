@@ -75,6 +75,9 @@ Future<({List<Built> built, List<String> skipped})> assemble(Directory root, {Do
 /// Writes [built] to [dir]/packs and a manifest for `check` and `site`.
 void writeBuild(List<Built> built, Directory dir) {
   final packs = Directory('${dir.path}/packs')..createSync(recursive: true);
+  for (final old in packs.listSync().whereType<File>()) {
+    if (old.path.endsWith('.odtheme')) old.deleteSync();
+  }
   for (final b in built) {
     File('${packs.path}/${b.file}').writeAsBytesSync(b.bytes);
   }

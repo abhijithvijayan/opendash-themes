@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "wild-mood",
- "version": 2,
+ "version": 3,
  "name": "Wild Mood",
  "blurb": "A wildlife wreath round the speed, on foliage",
  "credits": {
@@ -167,7 +167,7 @@
      200,
      80
     ],
-    "when": "parked",
+    "when": "navIdle",
     "style": {
      "foreground": "bone",
      "radius": 30,
@@ -270,7 +270,8 @@
       "align": "center",
       "lineHeight": 1.12
      }
-    ]
+    ],
+    "when": "navIdle"
    },
    {
     "kind": "readout",
@@ -286,14 +287,16 @@
     "weight": 600,
     "color": "bone",
     "align": "center",
-    "lineHeight": 1.12
+    "lineHeight": 1.12,
+    "when": "navIdle"
    },
    {
     "kind": "pages",
     "id": "wild-mood-left",
+    "when": "navIdle",
     "rect": [
-     93,
-     260,
+     120,
+     280,
      256,
      324
     ],
@@ -522,9 +525,10 @@
    {
     "kind": "pages",
     "id": "wild-mood-data",
+    "when": "navIdle",
     "rect": [
      1012,
-     260,
+     280,
      200,
      208
     ],
@@ -701,12 +705,15 @@
     "rect": [
      930,
      486,
-     45,
-     45
+     48,
+     48
     ],
     "when": "navActive",
     "style": {
-     "foreground": "brand"
+     "fill": "inkLift",
+     "foreground": "bone",
+     "border": "slate",
+     "radius": 14
     }
    },
    {
@@ -763,6 +770,68 @@
      400,
      432
     ]
+   },
+   {
+    "kind": "shape",
+    "id": "wild-mood-nav-mode-backplate",
+    "shape": "rrect",
+    "rect": [
+     24,
+     216,
+     216,
+     64
+    ],
+    "fill": "inkLift",
+    "radius": 16,
+    "when": "navActive"
+   },
+   {
+    "kind": "shape",
+    "id": "wild-mood-nav-battery-backplate",
+    "shape": "rrect",
+    "rect": [
+     1024,
+     216,
+     216,
+     64
+    ],
+    "fill": "inkLift",
+    "radius": 16,
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "id": "wild-mood-nav-mode",
+    "bind": "mode.label",
+    "rect": [
+     32,
+     224,
+     200,
+     48
+    ],
+    "size": 32,
+    "family": "Archivo",
+    "weight": 600,
+    "color": "bone",
+    "align": "left",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "id": "wild-mood-nav-battery",
+    "bind": "battery.soc",
+    "rect": [
+     1032,
+     224,
+     200,
+     48
+    ],
+    "size": 32,
+    "family": "Archivo",
+    "weight": 600,
+    "color": "bone",
+    "align": "right",
+    "when": "navActive"
    }
   ]
  },

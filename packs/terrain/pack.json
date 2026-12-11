@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "terrain",
- "version": 1,
+ "version": 2,
  "name": "Terrain",
  "blurb": "The mode and the speed in the middle, its art moving behind",
  "credits": {
@@ -441,7 +441,7 @@
       "rect": [
        917.6470588235295,
        0,
-       282.3529411764705,
+       274.3529411764705,
        80.0
       ],
       "child": [
@@ -449,9 +449,9 @@
         "kind": "readout",
         "bind": "temps.label",
         "rect": [
-         0,
+         0.0,
          11.0,
-         282.3529411764705,
+         274.352941,
          20
         ],
         "size": 20,
@@ -467,9 +467,9 @@
         "id": "motion-temp",
         "bind": "temps.text",
         "rect": [
-         0,
+         0.0,
          39.0,
-         282.3529411764705,
+         274.352941,
          30
         ],
         "size": 30,
@@ -656,7 +656,7 @@
       "rect": [
        537.9310344827586,
        0,
-       662.0689655172414,
+       654.0689655172414,
        80.0
       ],
       "child": [
@@ -665,9 +665,9 @@
         "id": "motion-temps",
         "shape": "rrect",
         "rect": [
+         0.0,
          0,
-         0,
-         662.0689655172414,
+         654.068966,
          80.0
         ],
         "stroke": "slate",
@@ -680,7 +680,7 @@
         "rect": [
          0.0,
          11.0,
-         165.51724137931035,
+         163.517241,
          20
         ],
         "size": 20,
@@ -698,7 +698,7 @@
         "rect": [
          0.0,
          39.0,
-         165.51724137931035,
+         163.517241,
          30
         ],
         "size": 30,
@@ -718,9 +718,9 @@
         "kind": "readout",
         "bind": "temps.controllerLabel",
         "rect": [
-         165.51724137931035,
+         163.517241,
          11.0,
-         165.51724137931035,
+         163.517241,
          20
         ],
         "size": 20,
@@ -736,9 +736,9 @@
         "id": "motion-temp-controller",
         "bind": "temps.controller",
         "rect": [
-         165.51724137931035,
+         163.517241,
          39.0,
-         165.51724137931035,
+         163.517241,
          30
         ],
         "size": 30,
@@ -758,9 +758,9 @@
         "kind": "readout",
         "bind": "temps.bmsLabel",
         "rect": [
-         331.0344827586207,
+         327.034483,
          11.0,
-         165.51724137931035,
+         163.517241,
          20
         ],
         "size": 20,
@@ -776,9 +776,9 @@
         "id": "motion-temp-bms",
         "bind": "temps.bms",
         "rect": [
-         331.0344827586207,
+         327.034483,
          39.0,
-         165.51724137931035,
+         163.517241,
          30
         ],
         "size": 30,
@@ -798,9 +798,9 @@
         "kind": "readout",
         "bind": "temps.packLabel",
         "rect": [
-         496.55172413793105,
+         490.551724,
          11.0,
-         165.51724137931035,
+         163.517241,
          20
         ],
         "size": 20,
@@ -816,9 +816,9 @@
         "id": "motion-temp-pack",
         "bind": "temps.pack",
         "rect": [
-         496.55172413793105,
+         490.551724,
          39.0,
-         165.51724137931035,
+         163.517241,
          30
         ],
         "size": 30,
@@ -844,7 +844,7 @@
     "shape": "rrect",
     "rect": [
      40.0,
-     568.0,
+     536.0,
      1200.0,
      80.0
     ],
@@ -859,7 +859,7 @@
     "name": "turnArrow",
     "rect": [
      60.0,
-     584.0,
+     568,
      48,
      48
     ],
@@ -874,7 +874,7 @@
     "bind": "nav.distance",
     "rect": [
      124.0,
-     568.0,
+     536.0,
      150,
      80.0
     ],
@@ -892,7 +892,7 @@
     "bind": "nav.instruction",
     "rect": [
      286.0,
-     568.0,
+     536.0,
      706,
      80.0
     ],
@@ -910,8 +910,8 @@
     "id": "motion-nav-totals",
     "bind": "nav.totals",
     "rect": [
-     1004.0,
-     568.0,
+     996,
+     536.0,
      156,
      80.0
     ],
@@ -928,10 +928,10 @@
     "kind": "control",
     "name": "navClose",
     "rect": [
-     1160.0,
-     568.0,
+     1152,
+     536,
      80,
-     80.0
+     80
     ],
     "when": "navActive"
    },
@@ -949,7 +949,10 @@
     "stroke": "slate",
     "strokeWidth": 1,
     "radius": 20,
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -1006,7 +1009,10 @@
       "thickness": 4
      }
     ],
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -1027,7 +1033,10 @@
       "radius": 40
      }
     },
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "shape",
@@ -1043,7 +1052,10 @@
     "stroke": "slate",
     "strokeWidth": 1,
     "radius": 20,
-    "when": "shortcutNone"
+    "when": [
+     "shortcutNone",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -1100,7 +1112,10 @@
       "thickness": 4
      }
     ],
-    "when": "shortcutNone"
+    "when": [
+     "shortcutNone",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -1121,7 +1136,10 @@
       "radius": 40
      }
     },
-    "when": "shortcutNone"
+    "when": [
+     "shortcutNone",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -1140,7 +1158,10 @@
      "labelSize": 22,
      "border": "slate"
     },
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -1158,7 +1179,8 @@
      "fontFamily": "Archivo",
      "labelSize": 22,
      "border": "slate"
-    }
+    },
+    "when": "navIdle"
    },
    {
     "kind": "control",
@@ -1176,7 +1198,8 @@
      "fontFamily": "Archivo",
      "labelSize": 22,
      "border": "slate"
-    }
+    },
+    "when": "navIdle"
    },
    {
     "kind": "control",
@@ -1194,7 +1217,8 @@
      "fontFamily": "Archivo",
      "labelSize": 22,
      "border": "slate"
-    }
+    },
+    "when": "navIdle"
    },
    {
     "kind": "control",

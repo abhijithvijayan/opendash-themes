@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "apex",
- "version": 2,
+ "version": 3,
  "name": "Apex",
  "blurb": "An orange-on-black race face",
  "credits": {
@@ -142,9 +142,9 @@
     "bind": "power.fraction",
     "rect": [
      40.0,
-     84.0,
+     108,
      1194,
-     40
+     24
     ],
     "track": "slate",
     "fill": "bone",
@@ -313,7 +313,8 @@
       0,
       14.0
      ]
-    ]
+    ],
+    "when": "navIdle"
    },
    {
     "kind": "shape",
@@ -638,7 +639,7 @@
     "name": "turnArrow",
     "rect": [
      60.0,
-     552.0,
+     568,
      52,
      52
     ],
@@ -720,10 +721,10 @@
     "kind": "control",
     "name": "modeBadge",
     "rect": [
-     820.0,
-     188.0,
-     420.0,
-     96.0
+     816,
+     188,
+     416,
+     96
     ],
     "child": [
      {
@@ -732,26 +733,26 @@
       "rect": [
        0,
        0,
-       420.0,
+       416,
        96.0
       ],
       "fill": "mode",
       "radius": 6,
       "points": [
        [
-        27.839999999999996,
+        27.5749,
         0
        ],
        [
-        420.0,
+        416.0,
         0
        ],
        [
-        392.16,
+        388.4251,
         96.0
        ],
        [
-        0,
+        0.0,
         96.0
        ]
       ]
@@ -780,10 +781,10 @@
     "kind": "pages",
     "id": "apex-panel",
     "rect": [
-     820.0,
-     296.0,
-     420.0,
-     344.0
+     816,
+     288,
+     416,
+     344
     ],
     "dot": {
      "active": "brand",
@@ -805,7 +806,7 @@
        "rect": [
         0,
         0,
-        420.0,
+        416,
         264.0
        ],
        "fill": "inkLift",
@@ -889,7 +890,7 @@
        "rect": [
         0,
         0,
-        420.0,
+        416,
         264.0
        ],
        "fill": "inkLift",
@@ -1302,7 +1303,7 @@
        "rect": [
         0,
         0,
-        420.0,
+        416,
         264.0
        ],
        "fill": "inkLift",
@@ -2022,7 +2023,10 @@
     "fill": "inkLift",
     "radius": 4,
     "edge": "slate",
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -2079,7 +2083,10 @@
       "thickness": 4
      }
     ],
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -2100,7 +2107,10 @@
       "radius": 4
      }
     },
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "shape",
@@ -2115,7 +2125,10 @@
     "fill": "inkLift",
     "radius": 4,
     "edge": "slate",
-    "when": "shortcutNone"
+    "when": [
+     "shortcutNone",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -2172,7 +2185,10 @@
       "thickness": 4
      }
     ],
-    "when": "shortcutNone"
+    "when": [
+     "shortcutNone",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -2193,7 +2209,10 @@
       "radius": 4
      }
     },
-    "when": "shortcutNone"
+    "when": [
+     "shortcutNone",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -2213,7 +2232,10 @@
      "onGround": true,
      "border": "brand"
     },
-    "when": "shortcutSet"
+    "when": [
+     "shortcutSet",
+     "navIdle"
+    ]
    },
    {
     "kind": "control",
@@ -2231,7 +2253,8 @@
      "fontFamily": "Barlow Condensed",
      "labelSize": 26,
      "onGround": true
-    }
+    },
+    "when": "navIdle"
    },
    {
     "kind": "control",
@@ -2249,7 +2272,8 @@
      "fontFamily": "Barlow Condensed",
      "labelSize": 26,
      "onGround": true
-    }
+    },
+    "when": "navIdle"
    },
    {
     "kind": "control",
@@ -2267,16 +2291,17 @@
      "fontFamily": "Barlow Condensed",
      "labelSize": 26,
      "onGround": true
-    }
+    },
+    "when": "navIdle"
    },
    {
     "kind": "control",
     "name": "modePicker",
     "rect": [
-     820.0,
-     296.0,
-     420.0,
-     344.0
+     816,
+     288,
+     416,
+     344
     ],
     "style": {
      "radius": 4,
