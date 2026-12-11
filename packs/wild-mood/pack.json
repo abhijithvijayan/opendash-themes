@@ -249,10 +249,13 @@
     "name": "modeBadge",
     "rect": [
      540,
-     566,
+     512,
      200,
      80
     ],
+    "style": {
+     "fill": "inkLift"
+    },
     "child": [
      {
       "kind": "readout",
@@ -278,7 +281,7 @@
     "bind": "battery.soc",
     "rect": [
      540,
-     650,
+     596,
      200,
      36
     ],
