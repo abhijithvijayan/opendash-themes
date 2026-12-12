@@ -50,6 +50,7 @@ Future<void> main(List<String> args) async {
         }
         if (args.first == 'assemble') writeBuild(r.built, build);
       case 'check':
+        await prepareOpenDash(opendash(), root);
         await checkBuild(build, opendash());
         stdout.writeln('every pack passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
       case 'site':
@@ -69,6 +70,7 @@ Future<void> main(List<String> args) async {
         stdout.writeln('GALLERY_PUBLIC_KEY / OpenDash GALLERY_KEY: $pub');
         stdout.writeln('space: ${spaceOf(pub)}');
       case 'reference':
+        await prepareOpenDash(opendash(), root);
         final facts = await readFacts(opendash(), File('opendash/pack_facts_test.dart').absolute.path);
         final page = File('${root.path}/docs/reference.md');
         if (args.contains('--check')) {

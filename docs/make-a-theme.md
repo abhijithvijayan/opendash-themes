@@ -254,15 +254,26 @@ cd ~/opendash && flutter pub get
 
 ### Quick: just your theme
 
-Pack your folder into an `.odtheme` and draw it with OpenDash's own renderer:
+OpenDash's renderer loads the gallery's own themes and its built-in Classic before it draws yours, so prepare it once (and again after you pull either repository), from `tool/`:
 
 ```bash
 cd tool && dart pub get
+dart run bin/gallery.dart assemble
+~/opendash/scripts/prepare-theme-migrations.sh "$(cd .. && pwd)"
+(cd ~/opendash && flutter pub get)
+```
+
+Then pack your folder into an `.odtheme` and draw it with OpenDash's own renderer:
+
+```bash
 dart run bin/gallery.dart pack ../packs/dusk ~/dusk.odtheme
+export OPENDASH_THEME_PACKS="$(cd .. && pwd)/build/packs"
 cd ~/opendash
 flutter test test/tools/render_pack_test.dart \
   --dart-define=PACK=$HOME/dusk.odtheme --dart-define=OUT=$HOME/dusk-frames
 ```
+
+Without those steps the renderer stops before drawing, with `No file or variants found for asset: assets/system/classic.odtheme` or `Theme fixtures are missing`.
 
 It takes a minute or two. Then look in `~/dusk-frames/`:
 
@@ -280,7 +291,7 @@ dart run bin/gallery.dart assemble
 OPENDASH_DIR=~/opendash dart run bin/gallery.dart check
 ```
 
-`assemble` packs every theme in the gallery and checks the catalogue and licences; `check` runs OpenDash's check on each and stops at the first theme refused, printing its refusals. It checks every theme in the gallery, so it takes a while. The frames land in `build/render/<id>/` (named as above, with `refusals.txt`), and the gallery's small preview of each theme in `build/previews/<id>-<version>.png`: the 1280x768 parked scene in your first dark palette.
+`assemble` packs every theme in the gallery and checks the catalogue and licences; `check` prepares the OpenDash checkout if it has not been (the steps above), then runs OpenDash's check on each and stops at the first theme refused, printing its refusals. It checks every theme in the gallery, so it takes a while. The frames land in `build/render/<id>/` (named as above, with `refusals.txt`), and the gallery's small preview of each theme in `build/previews/<id>-<version>.png`: the 1280x768 parked scene in your first dark palette.
 
 The check on your pull request runs the OpenDash commit pinned in [.github/workflows/check.yml](../.github/workflows/check.yml) (`OPENDASH_REF`). If your result differs from the pull request's, check out that commit in `~/opendash`.
 

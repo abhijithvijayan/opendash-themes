@@ -222,9 +222,31 @@ Future<({int exitCode, String output})> flutterRender(String opendashDir, String
     'flutter',
     ['test', 'test/tools/render_pack_test.dart', '--dart-define=PACK=$pack', '--dart-define=OUT=$out', '--dart-define=GALLERY=true'],
     workingDirectory: opendashDir,
+    // OpenDash's tests load the gallery's themes from here, wherever this
+    // checkout is, rather than from a sibling opendash-themes folder.
+    environment: {'OPENDASH_THEME_PACKS': File(pack).parent.absolute.path},
     runInShell: true,
   );
   return (exitCode: r.exitCode, output: '${r.stdout}\n${r.stderr}');
+}
+
+/// A fresh OpenDash checkout cannot load its renderer until the Classic
+/// system pack and the migration packs, generated from this repository, are
+/// in its assets. Runs OpenDash's own script for them when Classic is missing;
+/// call it after `assemble`.
+Future<void> prepareOpenDash(String opendashDir, Directory root) async {
+  if (File('$opendashDir/assets/system/classic.odtheme').existsSync()) return;
+  final script = File('$opendashDir/scripts/prepare-theme-migrations.sh');
+  if (!script.existsSync()) {
+    throw CatalogError('$opendashDir is not an OpenDash checkout: it has no scripts/prepare-theme-migrations.sh');
+  }
+  for (final (cmd, args) in [
+    ('bash', [script.path, root.absolute.path]),
+    ('flutter', ['pub', 'get']),
+  ]) {
+    final r = await Process.run(cmd, args, workingDirectory: opendashDir, runInShell: true);
+    if (r.exitCode != 0) throw CatalogError('preparing OpenDash ($cmd ${args.join(' ')}) failed:\n${r.stdout}\n${r.stderr}');
+  }
 }
 
 /// OpenDash's check and renderer on every pack of the build in [build];

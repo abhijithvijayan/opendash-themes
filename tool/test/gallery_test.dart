@@ -302,6 +302,21 @@ void main() {
     });
   });
 
+  group('preparing an OpenDash checkout', () {
+    test('a checkout that has Classic already is left as it is', () async {
+      final od = Directory.systemTemp.createTempSync('opendash');
+      File('${od.path}/assets/system/classic.odtheme').createSync(recursive: true);
+      await prepareOpenDash(od.path, Directory.systemTemp);
+      expect(od.listSync(recursive: true).whereType<File>().length, 1);
+    });
+
+    test('a folder that is not OpenDash is named in the refusal', () async {
+      final od = Directory.systemTemp.createTempSync('notopendash');
+      await expectLater(prepareOpenDash(od.path, Directory.systemTemp),
+          throwsA(isA<CatalogError>().having((e) => e.message, 'message', contains('not an OpenDash checkout'))));
+    });
+  });
+
   group('the whole run, renderer stood in for', () {
     test('assemble, check, site, sign: a tree the scooter can read', () async {
       final d = fakeRepo({

@@ -47,6 +47,11 @@ The workflow here does not run OpenDash's check, so run it yourself. It draws th
 
 ```bash
 git clone https://github.com/abhijithvijayan/opendash.git ~/opendash
+# OpenDash's renderer needs the gallery's themes and its built-in Classic.
+# Run these from the gallery clone's tool/ folder (see "Make a theme" above):
+dart pub get && dart run bin/gallery.dart assemble
+~/opendash/scripts/prepare-theme-migrations.sh "$(cd .. && pwd)"
+export OPENDASH_THEME_PACKS="$(cd .. && pwd)/build/packs"
 cd ~/opendash && flutter pub get
 flutter test test/tools/render_pack_test.dart \
   --dart-define=PACK=$HOME/dusk.odtheme --dart-define=OUT=$HOME/dusk-frames
