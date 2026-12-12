@@ -1,0 +1,345 @@
+{
+ "format": 1,
+ "id": "horizons",
+ "version": 1,
+ "name": "Horizons",
+ "blurb": "Eight landscapes round a big speed, each with its own colours",
+ "credits": {
+  "author": "OpenDash",
+  "license": "CC0-1.0",
+  "note": "Photographs from Wikimedia Commons, CC0 or public domain, cropped to 5:3.",
+  "thirdParty": [
+   {
+    "what": "Coast photograph",
+    "author": "Neil Dalphin",
+    "license": "CC0-1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tancha_Beach_during_golden_hour_(33519389672).jpg"
+   },
+   {
+    "what": "Mountains photograph",
+    "author": "Роман Рябенко",
+    "license": "CC0-1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mountain_road_view_halfway_from_Karteri_to_Perdika.jpg"
+   },
+   {
+    "what": "City lights photograph",
+    "author": "NASA Johnson Space Center",
+    "license": "Public domain (NASA)",
+    "url": "https://commons.wikimedia.org/wiki/File:The_city_lights_of_Almaty,_Kazakhstan's_largest_city_(iss072e445670).jpg"
+   },
+   {
+    "what": "Forest photograph",
+    "author": "NPS / N. Lewis",
+    "license": "Public domain (US NPS)",
+    "url": "https://commons.wikimedia.org/wiki/File:Range_View_Overlook_Panorama_(34510737236).jpg"
+   },
+   {
+    "what": "Dunes photograph",
+    "author": "Mshuang2",
+    "license": "CC0-1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Colorado_Great_Sand_Dunes_National_Park_Mountains.jpg"
+   },
+   {
+    "what": "Milky Way photograph",
+    "author": "NPS / Jeremy M. White",
+    "license": "Public domain (US NPS)",
+    "url": "https://commons.wikimedia.org/wiki/File:Milky_Way_Over_Grand_Canyon_National_Park_(26699128610).jpg"
+   },
+   {
+    "what": "Munnar photograph",
+    "author": "Ksheera Piraati",
+    "license": "CC0-1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Beauty_of_Munnar.jpg"
+   },
+   {
+    "what": "Salt flats photograph",
+    "author": "BLMUtah",
+    "license": "Public domain (US BLM)",
+    "url": "https://commons.wikimedia.org/wiki/File:Bonneville_Salt_Flats_(28237020403).jpg"
+   }
+  ]
+ },
+ "minOpenDash": 59972,
+ "appearance": "both",
+ "palettes": [
+  {
+   "id": "set1-night",
+   "name": "Slate night",
+   "light": false,
+   "colors": {
+    "ink": "#05070A",
+    "inkLift": "#0B0E13",
+    "bone": "#ECEEF1",
+    "ash": "#8A919C",
+    "slate": "#232932",
+    "eco": "#35D39E",
+    "normal": "#78AEFF",
+    "sport": "#FF7A1A",
+    "hyper": "#D65CFF",
+    "charging": "#4CE0D2",
+    "parked": "#6E7886",
+    "critical": "#FF3B4E",
+    "warning": "#FFC53D",
+    "diy": "#F0559A"
+   }
+  },
+  {
+   "id": "set1-day",
+   "name": "Slate day",
+   "light": true,
+   "colors": {
+    "ink": "#EAF1F8",
+    "inkLift": "#FFFFFF",
+    "bone": "#0B1220",
+    "ash": "#475569",
+    "slate": "#CBD7E6",
+    "eco": "#047857",
+    "normal": "#0052CC",
+    "sport": "#C2410C",
+    "hyper": "#9333EA",
+    "charging": "#0E7490",
+    "parked": "#64748B",
+    "critical": "#B91C1C",
+    "warning": "#92400E",
+    "diy": "#BE185D"
+   }
+  },
+  {
+   "id": "set2-night",
+   "name": "Hillside night",
+   "light": false,
+   "colors": {
+    "ink": "#050A09",
+    "inkLift": "#0B0E13",
+    "bone": "#ECEEF1",
+    "ash": "#8A919C",
+    "slate": "#232932",
+    "eco": "#35D39E",
+    "normal": "#78AEFF",
+    "sport": "#FF7A1A",
+    "hyper": "#D65CFF",
+    "charging": "#4CE0D2",
+    "parked": "#6E7886",
+    "critical": "#FF3B4E",
+    "warning": "#FFC53D",
+    "diy": "#F0559A"
+   }
+  },
+  {
+   "id": "set2-day",
+   "name": "Hillside day",
+   "light": true,
+   "colors": {
+    "ink": "#EAF8F5",
+    "inkLift": "#FFFFFF",
+    "bone": "#0B1220",
+    "ash": "#475569",
+    "slate": "#CBD7E6",
+    "eco": "#047857",
+    "normal": "#0052CC",
+    "sport": "#C2410C",
+    "hyper": "#9333EA",
+    "charging": "#0E7490",
+    "parked": "#64748B",
+    "critical": "#B91C1C",
+    "warning": "#92400E",
+    "diy": "#BE185D"
+   }
+  },
+  {
+   "id": "set3-night",
+   "name": "Forest night",
+   "light": false,
+   "colors": {
+    "ink": "#0A0905",
+    "inkLift": "#0B0E13",
+    "bone": "#ECEEF1",
+    "ash": "#8A919C",
+    "slate": "#232932",
+    "eco": "#35D39E",
+    "normal": "#78AEFF",
+    "sport": "#FF7A1A",
+    "hyper": "#D65CFF",
+    "charging": "#4CE0D2",
+    "parked": "#6E7886",
+    "critical": "#FF3B4E",
+    "warning": "#FFC53D",
+    "diy": "#F0559A"
+   }
+  },
+  {
+   "id": "set3-day",
+   "name": "Forest day",
+   "light": true,
+   "colors": {
+    "ink": "#F8F6EA",
+    "inkLift": "#FFFFFF",
+    "bone": "#0B1220",
+    "ash": "#475569",
+    "slate": "#CBD7E6",
+    "eco": "#047857",
+    "normal": "#0052CC",
+    "sport": "#C2410C",
+    "hyper": "#9333EA",
+    "charging": "#0E7490",
+    "parked": "#64748B",
+    "critical": "#B91C1C",
+    "warning": "#92400E",
+    "diy": "#BE185D"
+   }
+  },
+  {
+   "id": "set4-night",
+   "name": "Sky night",
+   "light": false,
+   "colors": {
+    "ink": "#05060A",
+    "inkLift": "#0B0E13",
+    "bone": "#ECEEF1",
+    "ash": "#8A919C",
+    "slate": "#232932",
+    "eco": "#35D39E",
+    "normal": "#78AEFF",
+    "sport": "#FF7A1A",
+    "hyper": "#D65CFF",
+    "charging": "#4CE0D2",
+    "parked": "#6E7886",
+    "critical": "#FF3B4E",
+    "warning": "#FFC53D",
+    "diy": "#F0559A"
+   }
+  },
+  {
+   "id": "set4-day",
+   "name": "Sky day",
+   "light": true,
+   "colors": {
+    "ink": "#EAEEF8",
+    "inkLift": "#FFFFFF",
+    "bone": "#0B1220",
+    "ash": "#475569",
+    "slate": "#CBD7E6",
+    "eco": "#047857",
+    "normal": "#0052CC",
+    "sport": "#C2410C",
+    "hyper": "#9333EA",
+    "charging": "#0E7490",
+    "parked": "#64748B",
+    "critical": "#B91C1C",
+    "warning": "#92400E",
+    "diy": "#BE185D"
+   }
+  }
+ ],
+ "assets": {
+  "coast": {
+   "type": "image/jpeg",
+   "file": "coast.jpg"
+  },
+  "mountains": {
+   "type": "image/jpeg",
+   "file": "mountains.jpg"
+  },
+  "city": {
+   "type": "image/jpeg",
+   "file": "city.jpg"
+  },
+  "forest": {
+   "type": "image/jpeg",
+   "file": "forest.jpg"
+  },
+  "dunes": {
+   "type": "image/jpeg",
+   "file": "dunes.jpg"
+  },
+  "milkyway": {
+   "type": "image/jpeg",
+   "file": "milkyway.jpg"
+  },
+  "munnar": {
+   "type": "image/jpeg",
+   "file": "munnar.jpg"
+  },
+  "saltflats": {
+   "type": "image/jpeg",
+   "file": "saltflats.jpg"
+  }
+ },
+ "backgrounds": [
+  {
+   "id": "coast",
+   "name": "Coast",
+   "image": "coast",
+   "palette": {
+    "dark": "set1-night",
+    "light": "set1-day"
+   }
+  },
+  {
+   "id": "mountains",
+   "name": "Mountains",
+   "image": "mountains",
+   "palette": {
+    "dark": "set2-night",
+    "light": "set2-day"
+   }
+  },
+  {
+   "id": "city",
+   "name": "City lights",
+   "image": "city",
+   "palette": {
+    "dark": "set1-night",
+    "light": "set1-day"
+   }
+  },
+  {
+   "id": "forest",
+   "name": "Forest",
+   "image": "forest",
+   "palette": {
+    "dark": "set3-night",
+    "light": "set3-day"
+   }
+  },
+  {
+   "id": "dunes",
+   "name": "Dunes",
+   "image": "dunes",
+   "palette": {
+    "dark": "set4-night",
+    "light": "set4-day"
+   }
+  },
+  {
+   "id": "milkyway",
+   "name": "Milky Way",
+   "image": "milkyway",
+   "palette": {
+    "dark": "set1-night",
+    "light": "set1-day"
+   }
+  },
+  {
+   "id": "munnar",
+   "name": "Munnar",
+   "image": "munnar",
+   "palette": {
+    "dark": "set4-night",
+    "light": "set4-day"
+   }
+  },
+  {
+   "id": "saltflats",
+   "name": "Salt flats",
+   "image": "saltflats",
+   "palette": {
+    "dark": "set4-night",
+    "light": "set4-day"
+   }
+  }
+ ],
+ "dash": {
+  "base": "classic"
+ }
+}
