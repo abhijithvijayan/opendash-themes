@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "wild-mood",
- "version": 5,
+ "version": 6,
  "name": "Wild Mood",
  "blurb": "A wildlife wreath round the speed, on foliage",
  "credits": {
@@ -1100,5 +1100,6 @@
     "lineHeight": 1.12
    }
   ]
- }
+ },
+ "minOpenDash": 59960
 }

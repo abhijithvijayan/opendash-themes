@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "cockpit",
- "version": 4,
+ "version": 5,
  "name": "Cockpit",
  "blurb": "Twin chevrons around a big speed",
  "credits": {
@@ -285,8 +285,7 @@
     ],
     "fill": "bone",
     "strokeWidth": 1.5,
-    "opacity": 0.45,
-    "when": "navIdle"
+    "opacity": 0.45
    },
    {
     "kind": "shape",
@@ -299,8 +298,7 @@
     ],
     "fill": "accent",
     "strokeWidth": 2,
-    "opacity": 0.75,
-    "when": "navIdle"
+    "opacity": 0.75
    },
    {
     "kind": "shape",
@@ -329,8 +327,7 @@
      ]
     },
     "blur": 10,
-    "appearance": "dark",
-    "when": "navIdle"
+    "appearance": "dark"
    },
    {
     "kind": "shape",
@@ -359,8 +356,7 @@
      ]
     },
     "blur": 3,
-    "appearance": "dark",
-    "when": "navIdle"
+    "appearance": "dark"
    },
    {
     "kind": "shape",
@@ -387,8 +383,7 @@
       0.58,
       1
      ]
-    },
-    "when": "navIdle"
+    }
    },
    {
     "kind": "shape",
@@ -567,8 +562,7 @@
     ],
     "fill": "bone",
     "strokeWidth": 1.5,
-    "opacity": 0.45,
-    "when": "navIdle"
+    "opacity": 0.45
    },
    {
     "kind": "shape",
@@ -581,8 +575,7 @@
     ],
     "fill": "accent",
     "strokeWidth": 2,
-    "opacity": 0.75,
-    "when": "navIdle"
+    "opacity": 0.75
    },
    {
     "kind": "shape",
@@ -611,8 +604,7 @@
      ]
     },
     "blur": 10,
-    "appearance": "dark",
-    "when": "navIdle"
+    "appearance": "dark"
    },
    {
     "kind": "shape",
@@ -641,8 +633,7 @@
      ]
     },
     "blur": 3,
-    "appearance": "dark",
-    "when": "navIdle"
+    "appearance": "dark"
    },
    {
     "kind": "shape",
@@ -669,8 +660,7 @@
       0.58,
       1
      ]
-    },
-    "when": "navIdle"
+    }
    },
    {
     "kind": "band",
@@ -730,8 +720,7 @@
      "weight": 700,
      "family": "Chakra Petch",
      "inset": 18
-    },
-    "when": "navIdle"
+    }
    },
    {
     "kind": "band",
@@ -792,15 +781,14 @@
      "weight": 700,
      "family": "Chakra Petch",
      "inset": 18
-    },
-    "when": "navIdle"
+    }
    },
    {
     "kind": "readout",
     "bind": "hero.unit",
     "rect": [
-     32,
-     112,
+     412,
+     86,
      150,
      28
     ],
@@ -921,7 +909,7 @@
     "name": "appsKey",
     "rect": [
      32.0,
-     352,
+     168.0,
      184.0,
      80.0
     ],
@@ -939,7 +927,7 @@
     "name": "trunkKey",
     "rect": [
      32.0,
-     444,
+     260.0,
      184.0,
      80.0
     ],
@@ -956,7 +944,7 @@
     "kind": "control",
     "name": "shortcutKey",
     "rect": [
-     1016,
+     1032.0,
      168.0,
      216.0,
      80.0
@@ -1005,40 +993,6 @@
     "color": "ash",
     "align": "center",
     "spacing": 1.4,
-    "when": "navActive"
-   },
-   {
-    "kind": "readout",
-    "id": "cockpit-nav-mode",
-    "bind": "mode.label",
-    "rect": [
-     508,
-     140,
-     132,
-     36
-    ],
-    "size": 26,
-    "family": "Chakra Petch",
-    "weight": 700,
-    "color": "bone",
-    "align": "center",
-    "when": "navActive"
-   },
-   {
-    "kind": "readout",
-    "id": "cockpit-nav-battery",
-    "bind": "battery.soc",
-    "rect": [
-     640,
-     140,
-     132,
-     36
-    ],
-    "size": 26,
-    "family": "Chakra Petch",
-    "weight": 700,
-    "color": "bone",
-    "align": "center",
     "when": "navActive"
    },
    {
@@ -1388,7 +1342,7 @@
     "kind": "label",
     "text": "ODO",
     "rect": [
-     1132,
+     1148.0,
      532.0,
      100,
      24
@@ -1408,7 +1362,7 @@
     "rect": [
      1000.0,
      556.0,
-     232,
+     248.0,
      40
     ],
     "size": 30,
@@ -1441,8 +1395,7 @@
     "count": 6,
     "gap": 4,
     "lean": 0.48,
-    "roundUp": true,
-    "when": "navIdle"
+    "roundUp": true
    },
    {
     "kind": "readout",
@@ -1459,8 +1412,7 @@
     "weight": 700,
     "color": "bone",
     "align": "left",
-    "valign": "center",
-    "when": "navIdle"
+    "valign": "center"
    },
    {
     "kind": "control",
@@ -1493,8 +1445,7 @@
       "upperCase": true,
       "glow": 14
      }
-    ],
-    "when": "navIdle"
+    ]
    },
    {
     "kind": "readout",
@@ -1519,8 +1470,7 @@
      "color": "ash",
      "spacing": 1.2,
      "gap": 8
-    },
-    "when": "navIdle"
+    }
    },
    {
     "kind": "control",
@@ -1529,7 +1479,7 @@
     "rect": [
      1064.0,
      260.0,
-     168,
+     184.0,
      80.0
     ],
     "child": [
@@ -1539,7 +1489,7 @@
       "rect": [
        0,
        0,
-       168,
+       184.0,
        80.0
       ],
       "fill": "inkLift",
@@ -1602,7 +1552,7 @@
     "rect": [
      1064.0,
      260.0,
-     168,
+     184.0,
      264.0
     ],
     "child": [
@@ -1612,7 +1562,7 @@
       "rect": [
        0,
        0,
-       168,
+       184.0,
        264.0
       ],
       "fill": "inkLift",
@@ -1800,7 +1750,7 @@
     "bind": "hero.gear",
     "rect": [
      600,
-     580,
+     638,
      80,
      42
     ],
@@ -1815,7 +1765,7 @@
     "name": "modePicker",
     "rect": [
      440,
-     200,
+     236,
      400,
      432
     ],
