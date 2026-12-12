@@ -10,7 +10,8 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' as c;
 
-const maxPackBytes = 3 * 1024 * 1024;
+/// OpenDash's `PackCore.maxBytes`: a pack the scooter takes is one the gallery takes.
+const maxPackBytes = 4 * 1024 * 1024;
 
 const _types = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'};
 const _exts = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp'};
