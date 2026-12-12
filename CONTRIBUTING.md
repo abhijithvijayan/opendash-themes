@@ -2,8 +2,12 @@
 
 The gallery is the list of theme packs every OpenDash dashboard can browse
 under Settings → Display → More themes, and the OpenDash companion app can
-send. A theme pack is one `.odtheme` file: data, never code. The format is in
-[docs/format-1.md](docs/format-1.md); [starter/](starter/) is a pack to copy.
+send. A theme pack is one `.odtheme` file: data, never code.
+
+New to themes? Start with **[Make your first theme](docs/make-a-theme.md)**,
+which goes from [starter/](starter/) to a pull request. The format is in
+[docs/format-1.md](docs/format-1.md), and every key, binding and limit in
+[docs/reference.md](docs/reference.md).
 
 What makes a pack safe to ride with is OpenDash's own check, which runs on
 every scooter whoever sent the pack. This repository runs the same check
@@ -91,7 +95,20 @@ dart run bin/gallery.dart assemble
 OPENDASH_DIR=~/opendash dart run bin/gallery.dart check
 ```
 
-The frames land in `build/render/<id>/`.
+The frames land in `build/render/<id>/`, with OpenDash's refusals, if any, in
+`refusals.txt` there; the gallery's preview of each pack in
+`build/previews/<id>-<version>.png`. To draw one pack quickly while you work,
+see [Check it on your computer](docs/make-a-theme.md#8-check-it-on-your-computer).
+
+### The reference
+
+[docs/reference.md](docs/reference.md) is generated from the OpenDash commit
+CI pins (`OPENDASH_REF` in `.github/workflows/check.yml`), and CI fails when
+it differs. After raising that pin, write it again from `tool/` and commit it:
+
+```bash
+OPENDASH_DIR=~/opendash dart run bin/gallery.dart reference
+```
 
 ## What the maintainer refuses by eye
 
