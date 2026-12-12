@@ -39,7 +39,7 @@ concurrency:
 
 env:
   OPENDASH_REPO: abhijithvijayan/opendash
-  OPENDASH_REF: d0e5334c5c556550b65914889c765d82747a1a8c # the same commit as check.yml
+  OPENDASH_REF: 690d6e272f787eded4a7b81251c8a4228873197c # the same commit as check.yml
   FLUTTER_VERSION: '3.50.0'
 
 jobs:

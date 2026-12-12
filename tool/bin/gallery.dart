@@ -8,6 +8,8 @@
 //   key-info                              the public key and space of GALLERY_SIGNING_KEY
 //   unpack <file.odtheme> <dir>           an .odtheme as a source folder (packs/<id>/)
 //   pack <dir> <file.odtheme>             a source folder as an .odtheme
+//   reference [--check] --opendash <dir>  docs/reference.md from OpenDash's lib/theme_pack (OPENDASH_DIR also works);
+//                                         --check fails if the page is not what that OpenDash makes
 //
 // --published is the live index.json, fetched by the workflow; leave it out
 // for the first publish.
@@ -30,6 +32,12 @@ Future<void> main(List<String> args) async {
     return path == null ? (issued: 0, packs: <String, ({int version, String sha256})>{}) : readPublished(File(path).readAsStringSync());
   }
 
+  String opendash() {
+    final dir = opt('--opendash') ?? Platform.environment['OPENDASH_DIR'];
+    if (dir == null || dir.isEmpty) throw CatalogError('give --opendash <OpenDash checkout> or OPENDASH_DIR');
+    return dir;
+  }
+
   try {
     switch (args.first) {
       case 'validate' || 'assemble':
@@ -42,9 +50,7 @@ Future<void> main(List<String> args) async {
         }
         if (args.first == 'assemble') writeBuild(r.built, build);
       case 'check':
-        final dir = opt('--opendash') ?? Platform.environment['OPENDASH_DIR'];
-        if (dir == null || dir.isEmpty) throw CatalogError('give --opendash <OpenDash checkout> or OPENDASH_DIR');
-        await checkBuild(build, dir);
+        await checkBuild(build, opendash());
         stdout.writeln('every pack passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
       case 'site':
         final p = published();
@@ -62,6 +68,18 @@ Future<void> main(List<String> args) async {
         final pub = await publicKeyOf(pem);
         stdout.writeln('GALLERY_PUBLIC_KEY / OpenDash GALLERY_KEY: $pub');
         stdout.writeln('space: ${spaceOf(pub)}');
+      case 'reference':
+        final facts = await readFacts(opendash(), File('opendash/pack_facts_test.dart').absolute.path);
+        final page = File('${root.path}/docs/reference.md');
+        if (args.contains('--check')) {
+          if (!page.existsSync() || !referenceIsCurrent(page.readAsStringSync(), facts)) {
+            throw CatalogError('docs/reference.md is not what this OpenDash accepts: run `dart run bin/gallery.dart reference` from tool/ and commit the page');
+          }
+          stdout.writeln('docs/reference.md is current');
+        } else {
+          page.writeAsStringSync(referencePage(facts));
+          stdout.writeln('docs/reference.md written');
+        }
       case 'unpack' when args.length == 3:
         unpackTo(File(args[1]).readAsBytesSync(), Directory(args[2]));
       case 'pack' when args.length == 3:
@@ -84,6 +102,6 @@ void _fail(String message) {
 }
 
 void _usage() {
-  stderr.writeln('commands: validate, assemble, check, site, sign, key-info, unpack, pack (see bin/gallery.dart)');
+  stderr.writeln('commands: validate, assemble, check, site, sign, key-info, unpack, pack, reference (see bin/gallery.dart)');
   exitCode = 64;
 }
