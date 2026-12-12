@@ -58,13 +58,103 @@ Updates are offered, never applied by themselves: a new version opens for a try 
 
 ## Themes
 
-| Theme | By | Light and dark |
-|---|---|---|
-| Apex | [@hrishiuttekar](https://github.com/hrishiuttekar) | both |
-| Pulse, Ember, Blades, Ribbon, Terrain | [@Nivas001](https://github.com/Nivas001) | both |
-| Cockpit | [@Yatinmanjunath8](https://github.com/Yatinmanjunath8) | both |
-| Wild Mood (beta) | [@himanshuksr0007](https://github.com/himanshuksr0007) | both |
-| Paper, Chrono, Segment, Nocturne | [@abhijithvijayan](https://github.com/abhijithvijayan) | both |
+Each picture is the theme as OpenDash draws it on the 1280x768 screen, riding, from the gallery's own check.
+
+### Apex
+
+Bold, segmented and orange: a large speed readout, a segmented power bar across the top, the drive mode and battery in a block on the right, and media and shortcuts along the bottom. By [hrishiuttekar](https://github.com/hrishiuttekar), from the [Apex layout](https://github.com/hrishiuttekar/opendash/tree/feat/apex-layout).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/apex-apex.png" width="420" alt="Apex theme, Apex" /><br />Apex | <img src="screenshots/apex-apex-light.png" width="420" alt="Apex theme, Apex Light" /><br />Apex Light |
+
+### Cockpit
+
+Twin chevrons around a big speed: speed fills the left chevron, power and regen the right, scaled to what your scooter has done. Trip and odometer at the sides, battery and range along the bottom. By [Yatin Manjunath](https://github.com/Yatinmanjunath8), from [#9](https://github.com/abhijithvijayan/opendash/pull/9).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/cockpit-cockpit.png" width="420" alt="Cockpit theme, Cockpit" /><br />Cockpit | <img src="screenshots/cockpit-cockpit-light.png" width="420" alt="Cockpit theme, Cockpit Light" /><br />Cockpit Light |
+
+### Pulse
+
+Rings of dots around the speed that light with it, calm on the move and livelier at a stop. Battery and range either side, trip, odometer, power and motor below. By [Nivas](https://github.com/Nivas001), from [#8](https://github.com/abhijithvijayan/opendash/pull/8).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/pulse-pulse.png" width="420" alt="Pulse theme, Pulse" /><br />Pulse | <img src="screenshots/pulse-pulse-light.png" width="420" alt="Pulse theme, Pulse Light" /><br />Pulse Light |
+
+### Ember
+
+A capsule of light over a sunset road around the speed, its ticks lighting with it. The same layout as Pulse. By [Nivas](https://github.com/Nivas001), from [#8](https://github.com/abhijithvijayan/opendash/pull/8).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/ember-ember-dusk.png" width="420" alt="Ember theme, Ember Dusk" /><br />Ember Dusk | <img src="screenshots/ember-ember-day.png" width="420" alt="Ember theme, Ember Day" /><br />Ember Day |
+
+### Blades
+
+Mirrored banks of glass blades lean in toward the speed and light from the dial out as it rises; on a mode change they flip over one by one. The same layout as Pulse. By [Nivas](https://github.com/Nivas001), from [#8](https://github.com/abhijithvijayan/opendash/pull/8).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/blades-blades.png" width="420" alt="Blades theme, Blades" /><br />Blades | <img src="screenshots/blades-blades-light.png" width="420" alt="Blades theme, Blades Light" /><br />Blades Light |
+
+### Ribbon
+
+Strands of light arch over the dash and fill from the left with the speed, swaying with the power. The same layout as Pulse. By [Nivas](https://github.com/Nivas001), from [#8](https://github.com/abhijithvijayan/opendash/pull/8).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/ribbon-ribbon.png" width="420" alt="Ribbon theme, Ribbon" /><br />Ribbon | <img src="screenshots/ribbon-ribbon-light.png" width="420" alt="Ribbon theme, Ribbon Light" /><br />Ribbon Light |
+
+### Terrain
+
+Ridgelines under the speed that roll toward you as you ride and rise with the power, the nearer ones in the mode's colour. The same layout as Pulse. By [Nivas](https://github.com/Nivas001), from [#8](https://github.com/abhijithvijayan/opendash/pull/8).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/terrain-terrain.png" width="420" alt="Terrain theme, Terrain" /><br />Terrain | <img src="screenshots/terrain-terrain-light.png" width="420" alt="Terrain theme, Terrain Light" /><br />Terrain Light |
+
+### Wild Mood
+
+A wildlife wreath round the speed, on foliage. By [himanshuksr0007](https://github.com/himanshuksr0007).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/wild-mood-wild-mood.png" width="420" alt="Wild Mood theme, Wild Mood" /><br />Wild Mood | <img src="screenshots/wild-mood-wild-mood-day.png" width="420" alt="Wild Mood theme, Wild Mood Day" /><br />Wild Mood Day |
+
+### Paper
+
+A printed instrument: ink on paper, the speed set large between two rules, battery, mode and range in a ruled grid below. No colour but the mode. Built for the sun. By [abhijithvijayan](https://github.com/abhijithvijayan).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/paper-graphite.png" width="420" alt="Paper theme, Graphite" /><br />Graphite | <img src="screenshots/paper-paper.png" width="420" alt="Paper theme, Paper" /><br />Paper |
+
+### Chrono
+
+A centre dial with a real scale, counted from your scooter's own top speed, and two small dials beside it for battery and power. Black by night, cream by day. By [abhijithvijayan](https://github.com/abhijithvijayan).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/chrono-onyx.png" width="420" alt="Chrono theme, Onyx" /><br />Onyx | <img src="screenshots/chrono-cream.png" width="420" alt="Chrono theme, Cream" /><br />Cream |
+
+### Segment
+
+An 80s hi-fi display: a glowing figure over two tape-deck meters, power and battery, lit cells over their unlit ghosts. A mint glow at night, a grey-green LCD by day. By [abhijithvijayan](https://github.com/abhijithvijayan).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/segment-glow.png" width="420" alt="Segment theme, Glow" /><br />Glow | <img src="screenshots/segment-lcd.png" width="420" alt="Segment theme, LCD" /><br />LCD |
+
+### Nocturne
+
+A night instrument: thin amber lines on true black, the speed in an outlined box between a battery tape and a power tape. Black on amber by day. By [abhijithvijayan](https://github.com/abhijithvijayan).
+
+| | |
+|:---:|:---:|
+| <img src="screenshots/nocturne-amber-night.png" width="420" alt="Nocturne theme, Amber Night" /><br />Amber Night | <img src="screenshots/nocturne-amber-day.png" width="420" alt="Nocturne theme, Amber Day" /><br />Amber Day |
 
 Every theme OpenDash ships, except Classic, is published here; OpenDash also carries them, so they work with no network.
 
