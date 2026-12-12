@@ -46,8 +46,8 @@ jobs:
               if not f.endswith(".odtheme"):
                   continue
               data = open(os.path.join("packs", f), "rb").read()
-              if len(data) > 3 * 1024 * 1024:
-                  sys.exit(f"{f}: over 3 MB")
+              if len(data) > 4 * 1024 * 1024:
+                  sys.exit(f"{f}: over 4 MB, the most OpenDash takes")
               p = json.loads(data)
               pid, version = p["id"], p["version"]
               if not re.fullmatch(r"[a-z][a-z0-9-]{2,23}", pid) or not isinstance(version, int) or version < 1:

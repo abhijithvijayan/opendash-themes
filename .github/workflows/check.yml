@@ -24,7 +24,7 @@ env:
   # The OpenDash whose check decides. A commit, not a branch: a pull request
   # is judged by a fixed check, and raising it is a deliberate change here.
   OPENDASH_REPO: abhijithvijayan/opendash
-  OPENDASH_REF: d0e5334c5c556550b65914889c765d82747a1a8c # OpenDash main with theme packs, format 1
+  OPENDASH_REF: 690d6e272f787eded4a7b81251c8a4228873197c # OpenDash main: picture sets, a lock palette per appearance, the lock that follows the picture
   FLUTTER_VERSION: '3.50.0'
 
 jobs:
@@ -94,6 +94,12 @@ jobs:
         run: |
           (cd ../_opendash && flutter pub get)
           dart run bin/gallery.dart check --opendash "$GITHUB_WORKSPACE/_opendash"
+
+      # docs/reference.md is generated from the OpenDash above: a page that
+      # differs from what that OpenDash accepts fails here, so it never drifts.
+      - name: The reference is current
+        working-directory: tool
+        run: dart run bin/gallery.dart reference --check --opendash "$GITHUB_WORKSPACE/_opendash"
 
       - name: Summary for the comment
         if: always() && github.event_name == 'pull_request'

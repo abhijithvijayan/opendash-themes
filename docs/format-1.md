@@ -2,7 +2,7 @@
 
 Frozen 2026-12-08. A copy, for authors, of the reference kept with OpenDash's code.
 
-OpenDash's code is the authority (`lib/theme_pack/pack_format.dart`, `pack_bindings.dart`, `pack_scenes.dart`, `core_data.dart` in the OpenDash repository); every name it accepts is pinned by its tests, so a change to any of them is a deliberate format change, and format 1 packs keep reading the same. Where this page and the code disagree, the code wins: run the gallery's check (CONTRIBUTING.md) to know for sure.
+OpenDash's code is the authority (`lib/theme_pack/pack_format.dart`, `pack_bindings.dart`, `pack_scenes.dart`, `core_data.dart` in the OpenDash repository); every name it accepts is pinned by its tests, so a change to any of them is a deliberate format change, and format 1 packs keep reading the same. Where this page and the code disagree, the code wins: [reference.md](reference.md) is generated from that code and lists every key, binding, control and limit, and the gallery's check (CONTRIBUTING.md) knows for sure. To make a theme step by step, read [make-a-theme.md](make-a-theme.md).
 
 ## File
 
@@ -34,7 +34,7 @@ Every element: `kind`, `rect [x,y,w,h]`, `when?`, `entrance?` (none|fade|sweep).
 | pages | id, children (≤4 element lists), dot {active, idle} |
 | art | name (pulse|ember|blades|ribbon|terrain), colors |
 
-`zones`: ≤ 4 `{from 0..1, fill}`, rising; the fill of the gauge's place, never of its value; not with `fillByLevel`. Control `style`: fill, foreground, border, radius, fontFamily, labelSize, upperCase, onGround, `primary {fill, foreground, border, radius}` (mediaTransport only), `rowShape` (rounded|slanted; modePicker only). Controls: modeBadge, modePicker, trip, temps, appsKey, settingsKey, trunkKey, shortcutKey, mediaTransport, navClose, turnArrow, volumeKey, chargeLimitKey. Families: Archivo, Barlow Condensed, Chakra Petch. Bindings: the 72 names in `pack_bindings.dart` (pinned).
+`zones`: ≤ 4 `{from 0..1, fill}`, rising; the fill of the gauge's place, never of its value; not with `fillByLevel`. Control `style`: fill, foreground, border, radius, fontFamily, labelSize, upperCase, onGround, `primary {fill, foreground, border, radius}` (mediaTransport only), `rowShape` (rounded|slanted; modePicker only). Controls: modeBadge, modePicker, trip, temps, appsKey, settingsKey, trunkKey, shortcutKey, mediaTransport, navClose, turnArrow, volumeKey, chargeLimitKey. Families: Archivo, Barlow Condensed, Chakra Petch. Bindings: the names in `pack_bindings.dart` (pinned), listed with their faces and widest readings in [reference.md](reference.md#bindings).
 
 ## Rules the check settles
 

@@ -1,0 +1,4 @@
+analyzer:
+  exclude:
+    # Runs inside an OpenDash checkout (bin/gallery.dart reference), not in this package.
+    - opendash/**

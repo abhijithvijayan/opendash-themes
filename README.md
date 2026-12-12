@@ -72,7 +72,7 @@ Every theme OpenDash ships, except Classic, is published here; OpenDash also car
 
 Themes are added by pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps and the terms; in short:
 
-- **Start from** [starter/](starter/), and read the format in [docs/format-1.md](docs/format-1.md).
+- **Start from** [starter/](starter/) and the guide, **[Make your first theme](docs/make-a-theme.md)**: colours, layout, pictures, the lock and charging screens, checking it yourself and fixing what the check refuses. Every key, binding and limit is in [docs/reference.md](docs/reference.md), generated from OpenDash's code.
 - **The check runs on your pull request** with OpenDash's own code and posts how your theme looks on both screen sizes, in every palette. The maintainer reviews those pictures, not code.
 - **Your rights:** a theme may be under an open licence, or you may keep your rights and give the gallery permission to share it (see [License](#license)). Every commit is signed off (`git commit -s`).
 - **What is never accepted:** artwork you do not have the rights to, anything from the stock dashboard or another brand, and pictures that look like a warning or a tell-tale.
@@ -126,7 +126,7 @@ pending/              not published (waiting on consent or a licence)
 starter/              a pack to copy
 source-template/      run a signed source of your own
 tool/                 packs, fetches, checks, indexes and signs (Dart)
-docs/                 the format
+docs/                 the guide, the format and the generated reference
 LICENSES/             the gallery licence (draft)
 ```
 
