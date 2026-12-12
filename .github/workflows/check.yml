@@ -92,6 +92,9 @@ jobs:
       - name: OpenDash's check and the scenes
         working-directory: tool
         run: |
+          # OpenDash's pubspec lists Classic and the migration packs it
+          # bundles, generated from this repository and not in its git.
+          ../_opendash/scripts/prepare-theme-migrations.sh "$GITHUB_WORKSPACE"
           (cd ../_opendash && flutter pub get)
           dart run bin/gallery.dart check --opendash "$GITHUB_WORKSPACE/_opendash"
 

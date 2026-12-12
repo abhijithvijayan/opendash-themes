@@ -79,6 +79,9 @@ jobs:
         run: |
           dart pub get
           dart run bin/gallery.dart assemble $PUBLISHED
+          # OpenDash's pubspec lists Classic and the migration packs it
+          # bundles, generated from this repository and not in its git.
+          ../_opendash/scripts/prepare-theme-migrations.sh "$GITHUB_WORKSPACE"
           (cd ../_opendash && flutter pub get)
           dart run bin/gallery.dart check --opendash "$GITHUB_WORKSPACE/_opendash"
           dart run bin/gallery.dart site $PUBLISHED
