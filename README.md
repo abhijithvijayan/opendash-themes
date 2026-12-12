@@ -64,6 +64,7 @@ Updates are offered, never applied by themselves: a new version opens for a try 
 | Pulse, Ember, Blades, Ribbon, Terrain | [@Nivas001](https://github.com/Nivas001) | both |
 | Cockpit | [@Yatinmanjunath8](https://github.com/Yatinmanjunath8) | both |
 | Wild Mood (beta) | [@himanshuksr0007](https://github.com/himanshuksr0007) | both |
+| Paper, Chrono, Segment, Nocturne | [@abhijithvijayan](https://github.com/abhijithvijayan) | both |
 
 Every theme OpenDash ships, except Classic, is published here; OpenDash also carries them, so they work with no network.
 

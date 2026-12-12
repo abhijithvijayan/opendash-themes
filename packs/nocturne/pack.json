@@ -1,0 +1,1477 @@
+{
+ "format": 1,
+ "id": "nocturne",
+ "version": 1,
+ "name": "Nocturne",
+ "blurb": "A night instrument: thin amber lines on true black",
+ "credits": {
+  "author": "abhijithvijayan",
+  "license": "LicenseRef-OpenDash-Gallery-1.0",
+  "note": "Low light at night, no bright fields; black on amber by day."
+ },
+ "appearance": "both",
+ "palettes": [
+  {
+   "id": "amber-night",
+   "name": "Amber night",
+   "light": false,
+   "colors": {
+    "ink": "#000000",
+    "inkLift": "#0A0704",
+    "bone": "#FFB54D",
+    "ash": "#B88437",
+    "slate": "#2B1D0A",
+    "eco": "#7CCB80",
+    "normal": "#7FB2FF",
+    "sport": "#FF7A33",
+    "hyper": "#FF66D9",
+    "charging": "#5CCFC4",
+    "parked": "#9C7A4A",
+    "critical": "#FF4D4D",
+    "warning": "#FFD84D",
+    "brand": "#FFB54D",
+    "diy": "#F27AA8"
+   }
+  },
+  {
+   "id": "amber-day",
+   "name": "Amber day",
+   "light": true,
+   "colors": {
+    "ink": "#F4B850",
+    "inkLift": "#F8C86E",
+    "bone": "#120C02",
+    "ash": "#3F2E0F",
+    "slate": "#D49A35",
+    "eco": "#1A6328",
+    "normal": "#0E3478",
+    "sport": "#8A3A00",
+    "hyper": "#5E0D52",
+    "charging": "#053F49",
+    "parked": "#4A3818",
+    "critical": "#5C0012",
+    "warning": "#2E2100",
+    "brand": "#120C02",
+    "diy": "#5A0F30"
+   }
+  }
+ ],
+ "background": {
+  "color": "ink"
+ },
+ "host": {
+  "statusStrip": "top",
+  "telltales": "belowStatus",
+  "nav": "cluster",
+  "appsEntry": [
+   "swipeUp"
+  ],
+  "quickControls": "topPull",
+  "shade": {
+   "radius": 28,
+   "accent": "brand",
+   "fontFamily": "Barlow Condensed"
+  },
+  "chrome": {
+   "fontFamily": "Barlow Condensed",
+   "upperCase": true
+  },
+  "settings": {
+   "fontFamily": "Barlow Condensed",
+   "accent": "brand",
+   "header": "brand",
+   "radius": 20,
+   "filled": false,
+   "upperCase": true
+  },
+  "lock": {
+   "keyShape": "round",
+   "fontFamily": "Barlow Condensed",
+   "accent": "brand",
+   "filledButtons": false,
+   "buttonRadius": 40,
+   "upperCase": true
+  }
+ },
+ "dash": {
+  "elements": [
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     118,
+     599.0,
+     22,
+     2
+    ],
+    "fill": "ash"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     565.8,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     532.6,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     499.4,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     466.2,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     118,
+     433.0,
+     22,
+     2
+    ],
+    "fill": "ash"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     399.8,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     366.6,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     333.4,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     128,
+     300.2,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     118,
+     267.0,
+     22,
+     2
+    ],
+    "fill": "ash"
+   },
+   {
+    "kind": "bar",
+    "bind": "battery.level",
+    "rect": [
+     150,
+     268,
+     8,
+     332
+    ],
+    "axis": "vertical",
+    "thickness": 8,
+    "track": "slate",
+    "fill": "bone",
+    "fillByLevel": true
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     599.0,
+     22,
+     2
+    ],
+    "fill": "ash"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     565.8,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     532.6,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     499.4,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     466.2,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     433.0,
+     22,
+     2
+    ],
+    "fill": "ash"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     399.8,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     366.6,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     333.4,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     300.2,
+     12,
+     2
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     1140,
+     267.0,
+     22,
+     2
+    ],
+    "fill": "ash"
+   },
+   {
+    "kind": "bar",
+    "bind": "power.fraction",
+    "rect": [
+     1122,
+     268,
+     8,
+     332
+    ],
+    "axis": "vertical",
+    "thickness": 8,
+    "track": "slate",
+    "fill": "accent",
+    "regenFill": "charging"
+   },
+   {
+    "kind": "shape",
+    "shape": "rrect",
+    "rect": [
+     424,
+     292,
+     432,
+     240
+    ],
+    "stroke": "brand",
+    "strokeWidth": 2,
+    "radius": 6
+   },
+   {
+    "kind": "shape",
+    "shape": "poly",
+    "rect": [
+     406,
+     400.0,
+     14,
+     24
+    ],
+    "fill": "brand",
+    "points": [
+     [
+      14,
+      0
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      14,
+      24
+     ]
+    ]
+   },
+   {
+    "kind": "shape",
+    "shape": "poly",
+    "rect": [
+     860,
+     400.0,
+     14,
+     24
+    ],
+    "fill": "brand",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      0,
+      24
+     ]
+    ]
+   },
+   {
+    "kind": "readout",
+    "bind": "hero.text",
+    "rect": [
+     436,
+     300,
+     408,
+     224
+    ],
+    "size": 240,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "center",
+    "valign": "center",
+    "lineHeight": 0.86,
+    "tabular": true
+   },
+   {
+    "kind": "readout",
+    "bind": "hero.unit",
+    "rect": [
+     540,
+     540,
+     200,
+     30
+    ],
+    "size": 22,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "center",
+    "spacing": 3
+   },
+   {
+    "kind": "label",
+    "text": "BATTERY",
+    "rect": [
+     182,
+     264,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "spacing": 3
+   },
+   {
+    "kind": "readout",
+    "bind": "battery.soc",
+    "rect": [
+     182,
+     290,
+     200,
+     70
+    ],
+    "size": 54,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "tabular": true
+   },
+   {
+    "kind": "label",
+    "text": "RANGE",
+    "rect": [
+     182,
+     470,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "spacing": 3
+   },
+   {
+    "kind": "readout",
+    "bind": "range.value",
+    "rect": [
+     182,
+     498,
+     200,
+     56
+    ],
+    "size": 46,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "tabular": true,
+    "suffix": {
+     "bind": "range.unit",
+     "size": 22,
+     "color": "ash",
+     "gap": 6
+    }
+   },
+   {
+    "kind": "readout",
+    "bind": "power.word",
+    "rect": [
+     890,
+     264,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "right",
+    "spacing": 3
+   },
+   {
+    "kind": "readout",
+    "bind": "power.kw",
+    "rect": [
+     890,
+     290,
+     200,
+     70
+    ],
+    "size": 54,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "right",
+    "tabular": true
+   },
+   {
+    "kind": "control",
+    "name": "trip",
+    "rect": [
+     890,
+     466,
+     200,
+     90
+    ],
+    "figure": [
+     {
+      "kind": "readout",
+      "bind": "trip.word",
+      "rect": [
+       0,
+       4,
+       200,
+       26
+      ],
+      "size": 20,
+      "color": "ash",
+      "family": "Barlow Condensed",
+      "weight": 500,
+      "align": "right",
+      "spacing": 3
+     },
+     {
+      "kind": "readout",
+      "bind": "trip.value",
+      "rect": [
+       0,
+       32,
+       200,
+       56
+      ],
+      "size": 46,
+      "color": "bone",
+      "family": "Barlow Condensed",
+      "weight": 400,
+      "align": "right",
+      "tabular": true,
+      "suffix": {
+       "bind": "trip.unit",
+       "size": 22,
+       "color": "ash",
+       "gap": 6
+      }
+     }
+    ]
+   },
+   {
+    "kind": "readout",
+    "bind": "clock",
+    "rect": [
+     772,
+     124,
+     300,
+     56
+    ],
+    "size": 40,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "right",
+    "tabular": true
+   },
+   {
+    "kind": "readout",
+    "bind": "hero.word",
+    "rect": [
+     208,
+     136,
+     400,
+     30
+    ],
+    "size": 22,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "left",
+    "spacing": 3
+   },
+   {
+    "kind": "control",
+    "name": "modeBadge",
+    "rect": [
+     520,
+     572,
+     240,
+     80
+    ],
+    "child": [
+     {
+      "kind": "shape",
+      "shape": "rrect",
+      "rect": [
+       0,
+       12,
+       240,
+       56
+      ],
+      "stroke": "mode",
+      "strokeWidth": 2,
+      "radius": 28
+     },
+     {
+      "kind": "readout",
+      "bind": "mode.label",
+      "rect": [
+       0,
+       0,
+       240,
+       80
+      ],
+      "size": 28,
+      "color": "mode",
+      "family": "Barlow Condensed",
+      "weight": 500,
+      "align": "center",
+      "valign": "center",
+      "spacing": 4,
+      "upperCase": true
+     }
+    ]
+   },
+   {
+    "kind": "control",
+    "name": "turnArrow",
+    "rect": [
+     110,
+     672,
+     56,
+     56
+    ],
+    "style": {
+     "foreground": "bone"
+    },
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "nav.distance",
+    "rect": [
+     182,
+     664,
+     240,
+     40
+    ],
+    "size": 32,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "left",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "nav.instruction",
+    "rect": [
+     182,
+     704,
+     240,
+     30
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "left",
+    "when": "navActive"
+   },
+   {
+    "kind": "control",
+    "name": "navClose",
+    "rect": [
+     440,
+     660,
+     80,
+     80
+    ],
+    "style": {
+     "foreground": "ash"
+    },
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "media.title",
+    "rect": [
+     182,
+     668,
+     300,
+     30
+    ],
+    "size": 22,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "left",
+    "when": [
+     "navIdle",
+     "mediaHasTrack"
+    ]
+   },
+   {
+    "kind": "readout",
+    "bind": "media.subtitle",
+    "rect": [
+     182,
+     702,
+     300,
+     28
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "when": [
+     "navIdle",
+     "mediaHasTrack"
+    ]
+   },
+   {
+    "kind": "control",
+    "name": "mediaTransport",
+    "rect": [
+     800,
+     660,
+     256,
+     80
+    ],
+    "style": {
+     "fill": "ink",
+     "border": "slate",
+     "foreground": "bone",
+     "radius": 40,
+     "primary": {
+      "fill": "ink",
+      "border": "brand",
+      "foreground": "bone",
+      "radius": 40
+     }
+    },
+    "when": "mediaHasTrack"
+   },
+   {
+    "kind": "control",
+    "name": "trunkKey",
+    "rect": [
+     1080,
+     660,
+     160,
+     80
+    ],
+    "style": {
+     "fill": "ink",
+     "border": "slate",
+     "foreground": "bone",
+     "radius": 40,
+     "fontFamily": "Barlow Condensed",
+     "labelSize": 22
+    }
+   },
+   {
+    "kind": "control",
+    "name": "modePicker",
+    "rect": [
+     440,
+     200,
+     400,
+     432
+    ],
+    "style": {
+     "radius": 28,
+     "fontFamily": "Barlow Condensed",
+     "fill": "ink",
+     "foreground": "bone",
+     "rowShape": "rounded"
+    }
+   }
+  ]
+ },
+ "charging": [
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    118,
+    599.0,
+    22,
+    2
+   ],
+   "fill": "ash"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    565.8,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    532.6,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    499.4,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    466.2,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    118,
+    433.0,
+    22,
+    2
+   ],
+   "fill": "ash"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    399.8,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    366.6,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    333.4,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    128,
+    300.2,
+    12,
+    2
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    118,
+    267.0,
+    22,
+    2
+   ],
+   "fill": "ash"
+  },
+  {
+   "kind": "bar",
+   "bind": "charging.level",
+   "rect": [
+    150,
+    268,
+    8,
+    332
+   ],
+   "axis": "vertical",
+   "thickness": 8,
+   "track": "slate",
+   "fill": "charge"
+  },
+  {
+   "kind": "shape",
+   "shape": "rrect",
+   "rect": [
+    424,
+    292,
+    432,
+    240
+   ],
+   "stroke": "charge",
+   "strokeWidth": 2,
+   "radius": 6
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.soc",
+   "rect": [
+    436,
+    300,
+    408,
+    224
+   ],
+   "size": 200,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 400,
+   "align": "center",
+   "valign": "center",
+   "lineHeight": 0.86,
+   "tabular": true,
+   "suffix": [
+    {
+     "bind": "charging.tenth",
+     "size": 64,
+     "color": "ash"
+    },
+    {
+     "text": "%",
+     "size": 64,
+     "color": "ash"
+    }
+   ]
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.status",
+   "rect": [
+    440,
+    540,
+    400,
+    32
+   ],
+   "size": 24,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "align": "center"
+  },
+  {
+   "kind": "label",
+   "text": "CHARGE",
+   "rect": [
+    182,
+    264,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "spacing": 3
+  },
+  {
+   "kind": "label",
+   "text": "RANGE",
+   "rect": [
+    182,
+    470,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "spacing": 3
+  },
+  {
+   "kind": "readout",
+   "bind": "range.value",
+   "rect": [
+    182,
+    498,
+    200,
+    56
+   ],
+   "size": 46,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 400,
+   "align": "left",
+   "suffix": {
+    "bind": "range.unit",
+    "size": 22,
+    "color": "ash",
+    "gap": 6
+   }
+  },
+  {
+   "kind": "label",
+   "text": "FULL AT",
+   "rect": [
+    890,
+    264,
+    232,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "align": "right",
+   "spacing": 3,
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullAt",
+   "rect": [
+    890,
+    292,
+    232,
+    56
+   ],
+   "size": 46,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 400,
+   "align": "right",
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "label",
+   "text": "POWER IN",
+   "rect": [
+    890,
+    470,
+    232,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "align": "right",
+   "spacing": 3,
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.rateKw",
+   "rect": [
+    890,
+    498,
+    232,
+    56
+   ],
+   "size": 46,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 400,
+   "align": "right",
+   "suffix": {
+    "text": "kW",
+    "size": 22,
+    "color": "ash",
+    "gap": 6
+   },
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "label",
+   "text": "FULL AT",
+   "rect": [
+    890,
+    264,
+    232,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "align": "right",
+   "spacing": 3,
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullAt",
+   "rect": [
+    890,
+    292,
+    232,
+    56
+   ],
+   "size": 46,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 400,
+   "align": "right",
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "label",
+   "text": "POWER IN",
+   "rect": [
+    890,
+    470,
+    232,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "align": "right",
+   "spacing": 3,
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.rateKw",
+   "rect": [
+    890,
+    498,
+    232,
+    56
+   ],
+   "size": 46,
+   "color": "bone",
+   "family": "Barlow Condensed",
+   "weight": 400,
+   "align": "right",
+   "suffix": {
+    "text": "kW",
+    "size": 22,
+    "color": "ash",
+    "gap": 6
+   },
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullWord",
+   "rect": [
+    890,
+    292,
+    232,
+    56
+   ],
+   "size": 46,
+   "color": "charge",
+   "family": "Barlow Condensed",
+   "weight": 500,
+   "align": "right",
+   "when": "chargeFull"
+  },
+  {
+   "kind": "control",
+   "name": "chargeLimitKey",
+   "rect": [
+    800,
+    660,
+    240,
+    80
+   ],
+   "style": {
+    "fill": "ink",
+    "border": "slate",
+    "radius": 40
+   },
+   "child": [
+    {
+     "kind": "label",
+     "text": "LIMIT",
+     "rect": [
+      28,
+      0,
+      90,
+      80
+     ],
+     "size": 20,
+     "color": "ash",
+     "family": "Barlow Condensed",
+     "weight": 500,
+     "valign": "center",
+     "spacing": 3
+    },
+    {
+     "kind": "readout",
+     "bind": "charging.limitWord",
+     "rect": [
+      120,
+      0,
+      96,
+      80
+     ],
+     "size": 30,
+     "color": "bone",
+     "family": "Barlow Condensed",
+     "weight": 500,
+     "align": "right",
+     "valign": "center"
+    }
+   ]
+  },
+  {
+   "kind": "control",
+   "name": "trunkKey",
+   "rect": [
+    1080,
+    660,
+    160,
+    80
+   ],
+   "style": {
+    "fill": "ink",
+    "border": "slate",
+    "foreground": "bone",
+    "radius": 40,
+    "fontFamily": "Barlow Condensed",
+    "labelSize": 22
+   }
+  }
+ ],
+ "lock": {
+  "background": {
+   "color": "ink"
+  },
+  "elements": [
+   {
+    "kind": "readout",
+    "bind": "lock.time",
+    "rect": [
+     0,
+     40,
+     580,
+     150
+    ],
+    "size": 140,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "lineHeight": 0.9,
+    "shrink": true
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.date",
+    "rect": [
+     0,
+     196,
+     580,
+     30
+    ],
+    "size": 22,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "left",
+    "spacing": 3,
+    "upperCase": true
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     0,
+     256,
+     520,
+     1.5
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "label",
+    "text": "BATTERY",
+    "rect": [
+     0,
+     276,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "spacing": 3
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.value",
+    "rect": [
+     0,
+     304,
+     240,
+     72
+    ],
+    "size": 60,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "suffix": {
+     "text": "%",
+     "size": 26,
+     "color": "ash",
+     "keep": true
+    }
+   },
+   {
+    "kind": "label",
+    "text": "RANGE",
+    "rect": [
+     260,
+     276,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "spacing": 3
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.range",
+    "rect": [
+     260,
+     304,
+     300,
+     72
+    ],
+    "size": 60,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "suffix": {
+     "bind": "lock.unit",
+     "size": 26,
+     "color": "ash",
+     "gap": 6
+    }
+   },
+   {
+    "kind": "bar",
+    "bind": "lock.level",
+    "rect": [
+     0,
+     392,
+     520,
+     6
+    ],
+    "fill": "bone",
+    "fillByLevel": true,
+    "track": "slate",
+    "thickness": 6
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.charge",
+    "rect": [
+     0,
+     416,
+     560,
+     30
+    ],
+    "size": 22,
+    "color": "charging",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "align": "left"
+   }
+  ]
+ },
+ "minOpenDash": 59961
+}

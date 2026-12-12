@@ -1,0 +1,1196 @@
+{
+ "format": 1,
+ "id": "paper",
+ "version": 1,
+ "name": "Paper",
+ "blurb": "A printed instrument: ink on paper, a ruled grid, the speed set large",
+ "credits": {
+  "author": "abhijithvijayan",
+  "license": "LicenseRef-OpenDash-Gallery-1.0",
+  "note": "Light first for the sun; graphite after dark. No colour but the mode."
+ },
+ "appearance": "both",
+ "palettes": [
+  {
+   "id": "paper",
+   "name": "Paper",
+   "light": true,
+   "colors": {
+    "ink": "#F1EEE7",
+    "inkLift": "#FAF8F3",
+    "bone": "#141414",
+    "ash": "#58544D",
+    "slate": "#D5D0C5",
+    "eco": "#127534",
+    "normal": "#1858BD",
+    "sport": "#A54700",
+    "hyper": "#A6158F",
+    "charging": "#066991",
+    "parked": "#6B675F",
+    "critical": "#A80C24",
+    "warning": "#7A5C00",
+    "brand": "#141414",
+    "diy": "#9E1F55"
+   }
+  },
+  {
+   "id": "graphite",
+   "name": "Graphite",
+   "light": false,
+   "colors": {
+    "ink": "#1A1A19",
+    "inkLift": "#20201F",
+    "bone": "#F1EEE7",
+    "ash": "#A8A398",
+    "slate": "#3A3935",
+    "eco": "#39D353",
+    "normal": "#4CB4FF",
+    "sport": "#FF6600",
+    "hyper": "#FF2EC4",
+    "charging": "#22C55E",
+    "parked": "#9A958B",
+    "critical": "#FF4136",
+    "warning": "#FFC53D",
+    "brand": "#F1EEE7",
+    "diy": "#F06A9C"
+   }
+  }
+ ],
+ "background": {
+  "color": "ink"
+ },
+ "host": {
+  "statusStrip": "top",
+  "telltales": "belowStatus",
+  "nav": "cluster",
+  "appsEntry": [
+   "swipeUp"
+  ],
+  "quickControls": "topPull",
+  "shade": {
+   "radius": 2,
+   "accent": "brand",
+   "fontFamily": "Archivo"
+  },
+  "chrome": {
+   "fontFamily": "Archivo"
+  },
+  "settings": {
+   "fontFamily": "Archivo",
+   "accent": "brand",
+   "header": "bone",
+   "radius": 2,
+   "filled": false
+  },
+  "lock": {
+   "keyShape": "round",
+   "fontFamily": "Archivo",
+   "accent": "brand",
+   "filledButtons": false,
+   "buttonRadius": 2
+  }
+ },
+ "dash": {
+  "elements": [
+   {
+    "kind": "readout",
+    "bind": "clock",
+    "rect": [
+     80,
+     128,
+     220,
+     56
+    ],
+    "size": 40,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "tabular": true
+   },
+   {
+    "kind": "control",
+    "name": "trip",
+    "rect": [
+     393.33,
+     120,
+     260,
+     80
+    ],
+    "figure": [
+     {
+      "kind": "readout",
+      "bind": "trip.word",
+      "rect": [
+       0,
+       4,
+       240,
+       26
+      ],
+      "size": 20,
+      "color": "ash",
+      "family": "Archivo",
+      "weight": 600,
+      "align": "left",
+      "spacing": 1.5
+     },
+     {
+      "kind": "readout",
+      "bind": "trip.value",
+      "rect": [
+       0,
+       32,
+       240,
+       44
+      ],
+      "size": 32,
+      "color": "bone",
+      "family": "Archivo",
+      "weight": 600,
+      "align": "left",
+      "tabular": true,
+      "suffix": {
+       "bind": "trip.unit",
+       "size": 20,
+       "color": "ash",
+       "gap": 6
+      }
+     }
+    ]
+   },
+   {
+    "kind": "label",
+    "text": "ODO",
+    "rect": [
+     686.67,
+     124,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "spacing": 1.5
+   },
+   {
+    "kind": "readout",
+    "bind": "ride.odo",
+    "rect": [
+     686.67,
+     152,
+     280,
+     44
+    ],
+    "size": 32,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "tabular": true,
+    "suffix": {
+     "bind": "ride.unit",
+     "size": 20,
+     "color": "ash",
+     "gap": 6
+    }
+   },
+   {
+    "kind": "control",
+    "name": "trunkKey",
+    "rect": [
+     1040,
+     120,
+     160,
+     80
+    ],
+    "style": {
+     "fill": "ink",
+     "border": "bone",
+     "foreground": "bone",
+     "radius": 2,
+     "fontFamily": "Archivo",
+     "labelSize": 20
+    }
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     80,
+     212,
+     1120,
+     2
+    ],
+    "fill": "bone"
+   },
+   {
+    "kind": "readout",
+    "bind": "hero.text",
+    "rect": [
+     340,
+     222,
+     600,
+     282
+    ],
+    "size": 272,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "center",
+    "valign": "center",
+    "lineHeight": 0.84,
+    "spacing": -6,
+    "tabular": true
+   },
+   {
+    "kind": "readout",
+    "bind": "hero.unit",
+    "rect": [
+     340,
+     506,
+     288.0,
+     28
+    ],
+    "size": 22,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "right",
+    "spacing": 2
+   },
+   {
+    "kind": "readout",
+    "bind": "hero.word",
+    "rect": [
+     652.0,
+     506,
+     288.0,
+     28
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "spacing": 2
+   },
+   {
+    "kind": "bar",
+    "bind": "power.fraction",
+    "rect": [
+     340,
+     544,
+     600,
+     4
+    ],
+    "fill": "bone",
+    "regenFill": "charging",
+    "track": "slate",
+    "thickness": 4
+   },
+   {
+    "kind": "readout",
+    "bind": "power.word",
+    "rect": [
+     80,
+     252,
+     230,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "spacing": 1.5,
+    "when": "navIdle"
+   },
+   {
+    "kind": "readout",
+    "bind": "power.kw",
+    "rect": [
+     80,
+     280,
+     230,
+     56
+    ],
+    "size": 44,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "tabular": true,
+    "suffix": {
+     "text": "kW",
+     "size": 20,
+     "color": "ash",
+     "gap": 6
+    },
+    "when": "navIdle"
+   },
+   {
+    "kind": "control",
+    "name": "turnArrow",
+    "rect": [
+     80,
+     244,
+     64,
+     64
+    ],
+    "style": {
+     "foreground": "bone"
+    },
+    "when": "navActive"
+   },
+   {
+    "kind": "control",
+    "name": "navClose",
+    "rect": [
+     248,
+     236,
+     80,
+     80
+    ],
+    "style": {
+     "foreground": "ash"
+    },
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "nav.distance",
+    "rect": [
+     80,
+     320,
+     240,
+     48
+    ],
+    "size": 38,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "nav.instruction",
+    "rect": [
+     80,
+     372,
+     240,
+     30
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "nav.totals",
+    "rect": [
+     80,
+     406,
+     240,
+     30
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "when": "navActive"
+   },
+   {
+    "kind": "readout",
+    "bind": "media.title",
+    "rect": [
+     952,
+     300,
+     248,
+     30
+    ],
+    "size": 22,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "right",
+    "when": "mediaHasTrack"
+   },
+   {
+    "kind": "readout",
+    "bind": "media.subtitle",
+    "rect": [
+     952,
+     334,
+     248,
+     28
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "right",
+    "when": "mediaHasTrack"
+   },
+   {
+    "kind": "control",
+    "name": "mediaTransport",
+    "rect": [
+     944,
+     380,
+     256,
+     80
+    ],
+    "style": {
+     "fill": "ink",
+     "border": "bone",
+     "foreground": "bone",
+     "radius": 2,
+     "primary": {
+      "fill": "bone",
+      "foreground": "ink",
+      "radius": 2
+     }
+    },
+    "when": "mediaHasTrack"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     80,
+     566,
+     1120,
+     2
+    ],
+    "fill": "bone"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     452.33,
+     580,
+     2,
+     100
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     825.67,
+     580,
+     2,
+     100
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "label",
+    "text": "BATTERY",
+    "rect": [
+     80,
+     580,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "spacing": 1.5
+   },
+   {
+    "kind": "readout",
+    "bind": "battery.soc",
+    "rect": [
+     80,
+     606,
+     333.33,
+     64
+    ],
+    "size": 56,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "tabular": true
+   },
+   {
+    "kind": "bar",
+    "bind": "battery.level",
+    "rect": [
+     80,
+     674,
+     333.33,
+     4
+    ],
+    "fill": "bone",
+    "fillByLevel": true,
+    "track": "slate",
+    "thickness": 4
+   },
+   {
+    "kind": "label",
+    "text": "MODE",
+    "rect": [
+     477.33,
+     580,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "spacing": 1.5
+   },
+   {
+    "kind": "control",
+    "name": "modeBadge",
+    "rect": [
+     477.33,
+     606,
+     325.33,
+     80
+    ],
+    "child": [
+     {
+      "kind": "shape",
+      "shape": "circle",
+      "rect": [
+       0,
+       31,
+       18,
+       18
+      ],
+      "fill": "mode"
+     },
+     {
+      "kind": "readout",
+      "bind": "mode.label",
+      "rect": [
+       30,
+       0,
+       295.33,
+       80
+      ],
+      "size": 40,
+      "color": "bone",
+      "family": "Archivo",
+      "weight": 500,
+      "align": "left",
+      "valign": "center",
+      "upperCase": true
+     }
+    ]
+   },
+   {
+    "kind": "label",
+    "text": "RANGE",
+    "rect": [
+     850.67,
+     580,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "spacing": 1.5
+   },
+   {
+    "kind": "readout",
+    "bind": "range.value",
+    "rect": [
+     850.67,
+     606,
+     349.33,
+     64
+    ],
+    "size": 56,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "tabular": true,
+    "suffix": {
+     "bind": "range.unit",
+     "size": 22,
+     "color": "ash",
+     "gap": 8
+    }
+   },
+   {
+    "kind": "control",
+    "name": "modePicker",
+    "rect": [
+     440,
+     200,
+     400,
+     432
+    ],
+    "style": {
+     "radius": 2,
+     "fontFamily": "Archivo",
+     "fill": "ink",
+     "foreground": "bone",
+     "rowShape": "rounded"
+    }
+   }
+  ]
+ },
+ "charging": [
+  {
+   "kind": "control",
+   "name": "trunkKey",
+   "rect": [
+    1040,
+    120,
+    160,
+    80
+   ],
+   "style": {
+    "fill": "ink",
+    "border": "bone",
+    "foreground": "bone",
+    "radius": 2,
+    "fontFamily": "Archivo",
+    "labelSize": 20
+   }
+  },
+  {
+   "kind": "readout",
+   "bind": "clock",
+   "rect": [
+    80,
+    128,
+    220,
+    56
+   ],
+   "size": 40,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 500,
+   "align": "left",
+   "tabular": true
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    80,
+    212,
+    1120,
+    2
+   ],
+   "fill": "bone"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.soc",
+   "rect": [
+    340,
+    222,
+    600,
+    282
+   ],
+   "size": 212,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 600,
+   "align": "center",
+   "valign": "center",
+   "lineHeight": 0.84,
+   "spacing": -6,
+   "tabular": true,
+   "suffix": [
+    {
+     "bind": "charging.tenth",
+     "size": 80,
+     "color": "ash"
+    },
+    {
+     "text": "%",
+     "size": 80,
+     "color": "ash"
+    }
+   ]
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.status",
+   "rect": [
+    340,
+    506,
+    600,
+    30
+   ],
+   "size": 22,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 600,
+   "align": "center"
+  },
+  {
+   "kind": "bar",
+   "bind": "charging.level",
+   "rect": [
+    340,
+    544,
+    600,
+    4
+   ],
+   "fill": "charge",
+   "track": "slate",
+   "thickness": 4
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    80,
+    566,
+    1120,
+    2
+   ],
+   "fill": "bone"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    452.33,
+    580,
+    2,
+    100
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "shape",
+   "shape": "rect",
+   "rect": [
+    825.67,
+    580,
+    2,
+    100
+   ],
+   "fill": "slate"
+  },
+  {
+   "kind": "label",
+   "text": "FULL AT",
+   "rect": [
+    80,
+    580,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Archivo",
+   "weight": 600,
+   "spacing": 1.5,
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullAt",
+   "rect": [
+    80,
+    606,
+    333.33,
+    64
+   ],
+   "size": 48,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 500,
+   "align": "left",
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "label",
+   "text": "POWER IN",
+   "rect": [
+    477.33,
+    580,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Archivo",
+   "weight": 600,
+   "spacing": 1.5,
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.rateKw",
+   "rect": [
+    477.33,
+    606,
+    325.33,
+    64
+   ],
+   "size": 48,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 500,
+   "align": "left",
+   "suffix": {
+    "text": "kW",
+    "size": 22,
+    "color": "ash",
+    "gap": 6
+   },
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "label",
+   "text": "FULL AT",
+   "rect": [
+    80,
+    580,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Archivo",
+   "weight": 600,
+   "spacing": 1.5,
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullAt",
+   "rect": [
+    80,
+    606,
+    333.33,
+    64
+   ],
+   "size": 48,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 500,
+   "align": "left",
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "label",
+   "text": "POWER IN",
+   "rect": [
+    477.33,
+    580,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Archivo",
+   "weight": 600,
+   "spacing": 1.5,
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.rateKw",
+   "rect": [
+    477.33,
+    606,
+    325.33,
+    64
+   ],
+   "size": 48,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 500,
+   "align": "left",
+   "suffix": {
+    "text": "kW",
+    "size": 22,
+    "color": "ash",
+    "gap": 6
+   },
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullWord",
+   "rect": [
+    80,
+    606,
+    333.33,
+    64
+   ],
+   "size": 48,
+   "color": "charge",
+   "family": "Archivo",
+   "weight": 600,
+   "align": "left",
+   "when": "chargeFull"
+  },
+  {
+   "kind": "label",
+   "text": "RANGE",
+   "rect": [
+    850.67,
+    580,
+    200,
+    26
+   ],
+   "size": 20,
+   "color": "ash",
+   "family": "Archivo",
+   "weight": 600,
+   "spacing": 1.5
+  },
+  {
+   "kind": "readout",
+   "bind": "range.value",
+   "rect": [
+    850.67,
+    606,
+    349.33,
+    64
+   ],
+   "size": 48,
+   "color": "bone",
+   "family": "Archivo",
+   "weight": 500,
+   "align": "left",
+   "suffix": {
+    "bind": "range.unit",
+    "size": 22,
+    "color": "ash",
+    "gap": 8
+   }
+  },
+  {
+   "kind": "control",
+   "name": "chargeLimitKey",
+   "rect": [
+    944,
+    380,
+    256,
+    80
+   ],
+   "style": {
+    "fill": "ink",
+    "border": "bone",
+    "radius": 2
+   },
+   "child": [
+    {
+     "kind": "label",
+     "text": "LIMIT",
+     "rect": [
+      20,
+      0,
+      100,
+      80
+     ],
+     "size": 20,
+     "color": "ash",
+     "family": "Archivo",
+     "weight": 600,
+     "valign": "center",
+     "spacing": 1.5
+    },
+    {
+     "kind": "readout",
+     "bind": "charging.limitWord",
+     "rect": [
+      124,
+      0,
+      112,
+      80
+     ],
+     "size": 30,
+     "color": "bone",
+     "family": "Archivo",
+     "weight": 600,
+     "align": "right",
+     "valign": "center"
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "background": {
+   "color": "ink"
+  },
+  "elements": [
+   {
+    "kind": "readout",
+    "bind": "lock.time",
+    "rect": [
+     0,
+     40,
+     580,
+     150
+    ],
+    "size": 128,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "lineHeight": 0.9,
+    "spacing": -4,
+    "shrink": true
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.date",
+    "rect": [
+     0,
+     200,
+     580,
+     30
+    ],
+    "size": 24,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "spacing": 1
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     0,
+     256,
+     540,
+     2
+    ],
+    "fill": "bone"
+   },
+   {
+    "kind": "label",
+    "text": "BATTERY",
+    "rect": [
+     0,
+     274,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "spacing": 1.5
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.value",
+    "rect": [
+     0,
+     302,
+     250,
+     72
+    ],
+    "size": 60,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "suffix": {
+     "text": "%",
+     "size": 28,
+     "color": "ash",
+     "keep": true
+    }
+   },
+   {
+    "kind": "shape",
+    "shape": "rect",
+    "rect": [
+     269,
+     274,
+     2,
+     100
+    ],
+    "fill": "slate"
+   },
+   {
+    "kind": "label",
+    "text": "RANGE",
+    "rect": [
+     290,
+     274,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "spacing": 1.5
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.range",
+    "rect": [
+     290,
+     302,
+     270,
+     72
+    ],
+    "size": 60,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "suffix": {
+     "bind": "lock.unit",
+     "size": 28,
+     "color": "ash",
+     "gap": 8
+    }
+   },
+   {
+    "kind": "bar",
+    "bind": "lock.level",
+    "rect": [
+     0,
+     388,
+     250,
+     4
+    ],
+    "fill": "bone",
+    "track": "slate",
+    "fillByLevel": true,
+    "thickness": 4
+   },
+   {
+    "kind": "readout",
+    "bind": "lock.charge",
+    "rect": [
+     0,
+     420,
+     540,
+     30
+    ],
+    "size": 22,
+    "color": "charging",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left"
+   }
+  ]
+ },
+ "minOpenDash": 59961
+}
