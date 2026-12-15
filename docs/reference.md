@@ -610,7 +610,7 @@ What a `readout` (text) or a gauge (`arc`, `bar`, `segments`, `path`, `band`: a 
 | `power.shortWord` | text | dash, charging | `REGEN` |  | yes, `charging` |  |
 | `power.fraction` | gauge | dash, charging |  |  |  |  |
 | `power.limitedWord` | text | dash, charging | `LIMITED` |  | yes |  |
-| `mode.label` | text | dash, charging | `CHARGING` |  |  |  |
+| `mode.label` | text | dash, charging | `SMART PARK` |  |  |  |
 | `battery.soc` | text | dash, charging | `99.9%` | figure, 26 px | yes |  |
 | `battery.value` | text | dash, charging | `99.9` | figure, 26 px | yes, `charging` |  |
 | `battery.level` | gauge | dash, charging |  |  |  |  |
@@ -738,7 +738,7 @@ Rects core draws over every theme and keeps. A pack's text, gauge or control may
 |---|---|---|
 | status strip | `[0, 0, 1280, 72]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia, charging, lock |
 | tell-tales | `[64, 72, 648, 36]` | parked, riding, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
-| core trunk key | `[0, 488, 112, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
+| core trunk key | `[16, 488, 96, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
 | apps handle | `[572, 748, 136, 20]` | parked, parkedNav, parkedMedia, parkedNavMedia |
 | tell-tales | `[64, 160, 648, 36]` | ridingAlert |
 | tell-tales | `[64, 128, 648, 36]` | callBar |
@@ -751,7 +751,7 @@ Rects core draws over every theme and keeps. A pack's text, gauge or control may
 | turn signals and tell-tales | `[0, 0, 1280, 72]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
 | status strip | `[0, 696, 1280, 72]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
 | quick controls handle | `[1236, 220, 44, 352]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
-| core trunk key | `[0, 488, 112, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
+| core trunk key | `[16, 488, 96, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
 | nav bar | `[0, 632, 1280, 64]` | navActive, parkedNav, parkedNavMedia, ridingNavMedia |
 | status strip | `[0, 0, 1280, 72]` | charging, lock |
 
@@ -760,7 +760,7 @@ Rects core draws over every theme and keeps. A pack's text, gauge or control may
 | Layer | Rect | Scenes |
 |---|---|---|
 | status strip | `[0, 0, 1280, 72]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia, charging, lock |
-| core trunk key | `[0, 488, 112, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
+| core trunk key | `[16, 488, 96, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
 | apps handle | `[572, 748, 136, 20]` | parked, parkedNav, parkedMedia, parkedNavMedia |
 | nav bar | `[0, 632, 1280, 64]` | navActive, parkedNav, parkedNavMedia, ridingNavMedia |
 
@@ -770,7 +770,7 @@ Rects core draws over every theme and keeps. A pack's text, gauge or control may
 |---|---|---|
 | status strip | `[0, 0, 1280, 72]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia, charging, lock |
 | tell-tales | `[64, 72, 648, 36]` | parked, riding, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
-| core trunk key | `[0, 488, 112, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
+| core trunk key | `[16, 488, 96, 80]` | parked, riding, ridingAlert, callBar, navActive, mediaPlaying, parkedNav, parkedMedia, parkedNavMedia, ridingNavMedia |
 | apps handle | `[572, 748, 136, 20]` | parked, parkedNav, parkedMedia, parkedNavMedia |
 | tell-tales | `[64, 160, 648, 36]` | ridingAlert |
 | tell-tales | `[64, 128, 648, 36]` | callBar |
@@ -788,7 +788,7 @@ Rects core draws over every theme and keeps. A pack's text, gauge or control may
 
 Core's banner and call bar reach down over `[0, 72, 1280, 144]`: an element there is faded while one is up, so the speed, its unit, the mode and the battery may not lie there.
 
-With the strip at the bottom, `[0, 696, 1280, 72]` is the strip's band. Core's own Trunk key, drawn where a pack has none always shown, stands at `[0, 488, 112, 80]`. The volume meter is 120x196.
+With the strip at the bottom, `[0, 696, 1280, 72]` is the strip's band. Core's own Trunk key, drawn where a pack has none always shown, stands at `[16, 488, 96, 80]`. The volume meter is 120x196.
 
 ## The lock screen
 
@@ -814,12 +814,15 @@ Core draws the keypad, Emergency, the way out and, with no lock face of the pack
 | emergency | `[96, 592, 151, 112]` | text |
 | way-out | `[247, 592, 429, 112]` | text |
 | heading | `[772, 40, 376, 56]` | text |
+| message | `[710, 16, 500, 58]` | text |
+| pin-dots | `[790, 96, 340, 30]` | gauge |
+| pin-hint | `[760, 128, 400, 30]` | text |
 | brightness | `[1168, 662, 80, 80]` | gauge |
-| face-time | `[96, 130, 556, 176]` | text |
-| face-date | `[96, 312, 300, 38]` | text |
-| face-battery | `[96, 368, 184, 88]` | text |
-| face-range | `[328, 368, 344, 88]` | text |
-| face-charge | `[96, 472, 580, 52]` | text |
+| version | `[16, 724, 244, 36]` | text |
+| face-time | `[96, 120, 568, 138]` | text |
+| face-date | `[96, 258, 400, 38]` | text |
+| face-figures | `[96, 356, 580, 96]` | text |
+| face-charge | `[96, 466, 580, 36]` | text |
 
 ### Layout "centre"
 
@@ -839,11 +842,14 @@ Core draws the keypad, Emergency, the way out and, with no lock face of the pack
 | emergency | `[96, 544, 151, 112]` | text |
 | way-out | `[852, 160, 332, 496]` | text |
 | heading | `[452, 40, 376, 56]` | text |
+| message | `[390, 16, 500, 58]` | text |
+| pin-dots | `[470, 96, 340, 30]` | gauge |
+| pin-hint | `[440, 128, 400, 30]` | text |
 | brightness | `[1168, 662, 80, 80]` | gauge |
-| face-time | `[96, 672, 234, 80]` | text |
-| face-status | `[350, 672, 340, 80]` | text |
-| face-battery | `[730, 672, 170, 80]` | text |
-| face-range | `[900, 672, 244, 80]` | text |
+| version | `[16, 8, 244, 36]` | text |
+| face-time | `[96, 672, 244, 80]` | text |
+| face-status | `[300, 672, 420, 80]` | text |
+| face-figures | `[720, 672, 424, 80]` | text |
 
 ## Refusal rules
 
