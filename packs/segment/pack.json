@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "segment",
- "version": 1,
+ "version": 2,
  "name": "Segment",
  "blurb": "An 80s hi-fi display: a glowing figure over two tape-deck meters",
  "credits": {
@@ -192,6 +192,22 @@
      352,
      280,
      84
+    ],
+    "style": {
+     "flow": "left"
+    },
+    "reset": [
+     {
+      "kind": "glyph",
+      "name": "reset",
+      "rect": [
+       0,
+       0,
+       28,
+       28
+      ],
+      "color": "ash"
+     }
     ],
     "figure": [
      {

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "nocturne",
- "version": 1,
+ "version": 2,
  "name": "Nocturne",
  "blurb": "A night instrument: thin amber lines on true black",
  "credits": {
@@ -571,7 +571,7 @@
      890,
      466,
      200,
-     90
+     154
     ],
     "figure": [
      {
@@ -611,6 +611,30 @@
        "color": "ash",
        "gap": 6
       }
+     }
+    ],
+    "reset": [
+     {
+      "kind": "shape",
+      "shape": "rect",
+      "rect": [
+       120,
+       90,
+       80,
+       64
+      ],
+      "fill": "ink"
+     },
+     {
+      "kind": "glyph",
+      "name": "reset",
+      "rect": [
+       172,
+       100,
+       28,
+       28
+      ],
+      "color": "ash"
      }
     ]
    },
@@ -748,6 +772,53 @@
      "foreground": "ash"
     },
     "when": "navActive"
+   },
+   {
+    "kind": "label",
+    "text": "ODO",
+    "rect": [
+     182,
+     668,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "spacing": 3,
+    "when": [
+     "navIdle",
+     "mediaNone",
+     "parked"
+    ]
+   },
+   {
+    "kind": "readout",
+    "bind": "ride.odo",
+    "rect": [
+     182,
+     694,
+     300,
+     44
+    ],
+    "size": 34,
+    "color": "bone",
+    "family": "Barlow Condensed",
+    "weight": 400,
+    "align": "left",
+    "tabular": true,
+    "suffix": {
+     "bind": "ride.unit",
+     "size": 22,
+     "color": "ash",
+     "gap": 6
+    },
+    "when": [
+     "navIdle",
+     "mediaNone",
+     "parked"
+    ]
    },
    {
     "kind": "readout",

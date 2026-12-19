@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "chrono",
- "version": 1,
+ "version": 2,
  "name": "Chrono",
  "blurb": "A centre dial with two small dials beside it",
  "credits": {
@@ -470,6 +470,22 @@
      300,
      82
     ],
+    "style": {
+     "flow": "center"
+    },
+    "reset": [
+     {
+      "kind": "glyph",
+      "name": "reset",
+      "rect": [
+       0,
+       0,
+       28,
+       28
+      ],
+      "color": "ash"
+     }
+    ],
     "figure": [
      {
       "kind": "readout",
@@ -582,13 +598,14 @@
      104,
      680,
      196,
-     30
+     56
     ],
     "size": 20,
     "color": "ash",
     "family": "Archivo",
     "weight": 600,
     "align": "left",
+    "lines": 2,
     "when": "navActive"
    },
    {
@@ -604,6 +621,52 @@
      "foreground": "ash"
     },
     "when": "navActive"
+   },
+   {
+    "kind": "label",
+    "text": "ODO",
+    "rect": [
+     64,
+     644,
+     200,
+     26
+    ],
+    "size": 20,
+    "color": "ash",
+    "family": "Archivo",
+    "weight": 600,
+    "align": "left",
+    "spacing": 1.5,
+    "when": [
+     "navIdle",
+     "parked"
+    ]
+   },
+   {
+    "kind": "readout",
+    "bind": "ride.odo",
+    "rect": [
+     64,
+     670,
+     300,
+     44
+    ],
+    "size": 32,
+    "color": "bone",
+    "family": "Archivo",
+    "weight": 500,
+    "align": "left",
+    "tabular": true,
+    "suffix": {
+     "bind": "ride.unit",
+     "size": 20,
+     "color": "ash",
+     "gap": 8
+    },
+    "when": [
+     "navIdle",
+     "parked"
+    ]
    },
    {
     "kind": "readout",
