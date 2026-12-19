@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "cockpit",
- "version": 5,
+ "version": 6,
  "name": "Cockpit",
  "blurb": "Twin chevrons around a big speed",
  "credits": {
@@ -2557,12 +2557,115 @@
    "glow": 12
   },
   {
+   "kind": "shape",
+   "shape": "rrect",
+   "rect": [
+    420.0,
+    434,
+    440.0,
+    88.0
+   ],
+   "fill": "inkLift",
+   "stroke": "slate",
+   "strokeWidth": 2,
+   "radius": 14
+  },
+  {
+   "kind": "readout",
+   "id": "cockpit-charge-time",
+   "bind": "charging.status",
+   "rect": [
+    436.0,
+    440,
+    408.0,
+    36.0
+   ],
+   "size": 24,
+   "family": "Chakra Petch",
+   "weight": 700,
+   "color": "bone",
+   "align": "center",
+   "valign": "center",
+   "spacing": 0.8,
+   "upperCase": true
+  },
+  {
+   "kind": "label",
+   "text": "FULL AT",
+   "rect": [
+    436.0,
+    480,
+    196.0,
+    36.0
+   ],
+   "size": 20,
+   "family": "Chakra Petch",
+   "weight": 700,
+   "color": "ash",
+   "align": "right",
+   "valign": "center",
+   "spacing": 1.2,
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullAt",
+   "rect": [
+    644.0,
+    480,
+    200.0,
+    36.0
+   ],
+   "size": 26,
+   "family": "Chakra Petch",
+   "weight": 700,
+   "color": "bone",
+   "align": "left",
+   "valign": "center",
+   "when": "chargeBelow80"
+  },
+  {
+   "kind": "label",
+   "text": "FULL AT",
+   "rect": [
+    436.0,
+    480,
+    196.0,
+    36.0
+   ],
+   "size": 20,
+   "family": "Chakra Petch",
+   "weight": 700,
+   "color": "ash",
+   "align": "right",
+   "valign": "center",
+   "spacing": 1.2,
+   "when": "chargeTimed"
+  },
+  {
+   "kind": "readout",
+   "bind": "charging.fullAt",
+   "rect": [
+    644.0,
+    480,
+    200.0,
+    36.0
+   ],
+   "size": 26,
+   "family": "Chakra Petch",
+   "weight": 700,
+   "color": "bone",
+   "align": "left",
+   "valign": "center",
+   "when": "chargeTimed"
+  },
+  {
    "kind": "control",
    "name": "chargeLimitKey",
    "rect": [
-    420.0,
-    444,
-    440.0,
+    510.0,
+    528,
+    260.0,
     80.0
    ],
    "style": {
@@ -2572,24 +2675,37 @@
    },
    "child": [
     {
-     "kind": "readout",
-     "id": "cockpit-charge-time",
-     "bind": "charging.line",
+     "kind": "label",
+     "text": "LIMIT",
      "rect": [
-      16,
+      24,
       0,
-      408.0,
+      110,
+      80.0
+     ],
+     "size": 20,
+     "family": "Chakra Petch",
+     "weight": 700,
+     "color": "ash",
+     "align": "left",
+     "valign": "center",
+     "spacing": 1.2
+    },
+    {
+     "kind": "readout",
+     "bind": "charging.limitWord",
+     "rect": [
+      134,
+      0,
+      102,
       80.0
      ],
      "size": 28,
      "family": "Chakra Petch",
      "weight": 700,
      "color": "bone",
-     "align": "center",
-     "valign": "center",
-     "spacing": 0.8,
-     "upperCase": true,
-     "lines": 2
+     "align": "right",
+     "valign": "center"
     }
    ]
   },
