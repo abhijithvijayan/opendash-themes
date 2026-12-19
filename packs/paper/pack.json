@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "paper",
- "version": 1,
+ "version": 2,
  "name": "Paper",
  "blurb": "A printed instrument: ink on paper, a ruled grid, the speed set large",
  "credits": {
@@ -116,6 +116,22 @@
      120,
      260,
      80
+    ],
+    "style": {
+     "flow": "left"
+    },
+    "reset": [
+     {
+      "kind": "glyph",
+      "name": "reset",
+      "rect": [
+       0,
+       0,
+       28,
+       28
+      ],
+      "color": "ash"
+     }
     ],
     "figure": [
      {
