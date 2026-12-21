@@ -3,7 +3,9 @@
 //   validate [--published <index.json>]   catalogue, packing, linked fetches, licences
 //   assemble [--published <index.json>]   the same, written to build/
 //   check --opendash <dir>                OpenDash's check and renderer on build/ (OPENDASH_DIR also works)
-//         [--only <id>]                   that pack alone: CI runs one job a pack, side by side
+//         [--only <id> [--part <n>/<of>]]  that pack alone, or one part of its palettes
+//   jobs                                  the check as CI runs it, side by side: a job a pack, or a part
+//                                         of a pack with many palettes, as JSON for a workflow's matrix
 //   site [--published <index.json>]       site/themes/v1/ and site/system/ from build/ and system/
 //   sign                                  index.json.sig (GALLERY_SIGNING_KEY: PEM; GALLERY_PUBLIC_KEY: base64)
 //   key-info                              the public key and space of GALLERY_SIGNING_KEY
@@ -15,6 +17,7 @@
 // --published is the live index.json, fetched by the workflow; leave it out
 // for the first publish.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:opendash_gallery_tool/gallery_tool.dart';
@@ -52,9 +55,11 @@ Future<void> main(List<String> args) async {
         if (args.first == 'assemble') writeBuild(r.built, build);
       case 'check':
         await prepareOpenDash(opendash(), root);
-        final only = opt('--only');
-        await checkBuild(build, opendash(), only: only);
-        stdout.writeln('${only ?? 'every pack'} passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
+        final only = opt('--only'), part = opt('--part');
+        await checkBuild(build, opendash(), only: only, part: part == null ? null : parsePart(part));
+        stdout.writeln('${only ?? 'every pack'}${part == null ? '' : ' (part $part)'} passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
+      case 'jobs':
+        stdout.writeln(jsonEncode(checkJobs(readBuild(build))));
       case 'site':
         final p = published();
         writeSite(readBuild(build), Directory('${build.path}/previews'), Directory('${root.path}/site'),
@@ -106,6 +111,6 @@ void _fail(String message) {
 }
 
 void _usage() {
-  stderr.writeln('commands: validate, assemble, check, site, sign, key-info, unpack, pack, reference (see bin/gallery.dart)');
+  stderr.writeln('commands: validate, assemble, check, jobs, site, sign, key-info, unpack, pack, reference (see bin/gallery.dart)');
   exitCode = 64;
 }

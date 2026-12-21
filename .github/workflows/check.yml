@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      packs: ${{ steps.packs.outputs.packs }}
+      jobs: ${{ steps.packs.outputs.jobs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,9 +94,11 @@ jobs:
           path: _opendash
           persist-credentials: false
 
-      - name: The packs to draw
+      # A job a pack; a pack with many palettes (a picture set) in parts.
+      - name: The jobs that draw the packs
         id: packs
-        run: echo "packs=$(jq -c '[.[].id]' build/manifest.json)" >> "$GITHUB_OUTPUT"
+        working-directory: tool
+        run: echo "jobs=$(dart run bin/gallery.dart jobs | tail -n 1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -124,14 +126,14 @@ jobs:
   # the slowest pack's, not the sum of them all, and every refused pack says
   # so in the same run.
   render:
-    name: render (${{ matrix.pack }})
+    name: render (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     needs: check
     strategy:
       fail-fast: false
       matrix:
-        pack: ${{ fromJSON(needs.check.outputs.packs) }}
+        include: ${{ fromJSON(needs.check.outputs.jobs) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -159,16 +161,17 @@ jobs:
         working-directory: tool
         env:
           PACK: ${{ matrix.pack }}
+          PART: ${{ matrix.part }}
         run: |
           dart pub get
           ../_opendash/scripts/prepare-theme-migrations.sh "$GITHUB_WORKSPACE"
           (cd ../_opendash && flutter pub get)
-          dart run bin/gallery.dart check --only "$PACK" --opendash "$GITHUB_WORKSPACE/_opendash"
+          dart run bin/gallery.dart check --only "$PACK" ${PART:+--part "$PART"} --opendash "$GITHUB_WORKSPACE/_opendash"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: scenes-${{ matrix.pack }}
+          name: scenes-${{ matrix.name }}
           path: |
             build/render
             build/previews

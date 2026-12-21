@@ -215,17 +215,27 @@ Future<String> signSite(Directory site, {required String pem, required String pu
 }
 
 /// Runs OpenDash's renderer on one pack. Replaceable in tests.
-typedef Renderer = Future<({int exitCode, String output})> Function(String opendashDir, String pack, String out);
+/// [scenes]: a pattern a frame's file name must match to be drawn (OpenDash's
+/// `ONLY`); empty draws them all.
+typedef Renderer = Future<({int exitCode, String output})> Function(String opendashDir, String pack, String out, String scenes);
 
-Future<({int exitCode, String output})> flutterRender(String opendashDir, String pack, String out) async {
+Future<({int exitCode, String output})> flutterRender(String opendashDir, String pack, String out, String scenes) async {
   final r = await Process.run(
     'flutter',
-    ['test', 'test/tools/render_pack_test.dart', '--dart-define=PACK=$pack', '--dart-define=OUT=$out', '--dart-define=GALLERY=true'],
+    [
+      'test',
+      'test/tools/render_pack_test.dart',
+      '--dart-define=PACK=$pack',
+      '--dart-define=OUT=$out',
+      '--dart-define=GALLERY=true',
+      if (scenes.isNotEmpty) '--dart-define=ONLY=$scenes',
+    ],
     workingDirectory: opendashDir,
     // OpenDash's tests load the gallery's themes from here, wherever this
     // checkout is, rather than from a sibling opendash-themes folder.
     environment: {'OPENDASH_THEME_PACKS': File(pack).parent.absolute.path},
-    runInShell: true,
+    // Only where flutter is a .bat: a shell would read the pattern's ( | ).
+    runInShell: Platform.isWindows,
   );
   return (exitCode: r.exitCode, output: '${r.stdout}\n${r.stderr}');
 }
@@ -249,35 +259,94 @@ Future<void> prepareOpenDash(String opendashDir, Directory root) async {
   }
 }
 
+/// The most palettes one job draws. A pack is drawn once a palette, on both
+/// panels, so a pack with many (a picture set with a day and a night palette
+/// a picture) takes that many times longer: over this it is drawn in parts.
+const palettesAJob = 2;
+
+List<String> _paletteIds(Map<String, Object?> pack) => [for (final p in (pack['palettes'] as List).cast<Map<String, Object?>>()) '${p['id']}'];
+
+/// How many parts [pack] is drawn in.
+int partsOf(Map<String, Object?> pack) => (_paletteIds(pack).length / palettesAJob).ceil().clamp(1, 1 << 20);
+
+/// `2/4` read: part 2 of 4. Throws on anything else.
+({int index, int count}) parsePart(String s) {
+  final m = RegExp(r'^([1-9][0-9]*)/([1-9][0-9]*)$').firstMatch(s);
+  final index = int.tryParse(m?.group(1) ?? ''), count = int.tryParse(m?.group(2) ?? '');
+  if (index == null || count == null || index > count) throw CatalogError('--part is <n>/<of>, as `jobs` lists them: not "$s"');
+  return (index: index, count: count);
+}
+
+/// The palettes of part [index] of [pack], in the pack's order.
+List<String> palettesOfPart(Map<String, Object?> pack, int index) {
+  final ids = _paletteIds(pack);
+  return ids.sublist((index - 1) * palettesAJob, (index * palettesAJob).clamp(0, ids.length));
+}
+
+/// What OpenDash's renderer is given as `ONLY` to draw [palettes] alone: its
+/// frames are named `<panel>-<palette>-<scene>`. A palette whose name begins
+/// another's draws that one too, twice between two parts and never too few.
+String scenesOf(List<String> palettes) => '^[0-9]+x[0-9]+-(?:${palettes.map(_fileName).join('|')})-';
+
+/// The jobs that between them check every pack of [built]: one a pack, or
+/// one a part of a pack with many palettes. `name` is fit for a file name.
+List<Map<String, String>> checkJobs(List<Built> built) => [
+      for (final b in built)
+        if (partsOf(b.pack) case final n when n > 1)
+          for (var i = 1; i <= n; i++) {'pack': b.entry.id, 'part': '$i/$n', 'name': '${b.entry.id}-${i}of$n'}
+        else
+          {'pack': b.entry.id, 'part': '', 'name': b.entry.id},
+    ];
+
 /// OpenDash's check and renderer on every pack of the build in [build], or
-/// on the pack [only] alone (CI draws each pack in a job of its own, side by
-/// side); the frames go to build/render/<id>/, a 400x240 preview of each to
-/// build/previews/. Throws with the refusals of the first pack refused.
-Future<void> checkBuild(Directory build, String opendashDir, {Renderer render = flutterRender, String? only}) async {
+/// on the pack [only] alone, or on one [part] of it (CI draws each in a job
+/// of its own, side by side: [checkJobs]); the frames go to
+/// build/render/<id>/, a 400x240 preview of each pack to build/previews/.
+/// Throws with the refusals of the first pack refused.
+Future<void> checkBuild(Directory build, String opendashDir,
+    {Renderer render = flutterRender, String? only, ({int index, int count})? part}) async {
   final previews = Directory('${build.path}/previews')..createSync(recursive: true);
   final packs = [for (final b in readBuild(build)) if (only == null || b.entry.id == only) b];
   if (packs.isEmpty) throw CatalogError(only == null ? 'the build holds no pack' : 'the build holds no pack "$only"');
+  if (part != null && only == null) throw CatalogError('--part is a part of one pack: give --only <id> with it');
   for (final b in packs) {
     final out = Directory('${build.path}/render/${b.entry.id}');
-    if (out.existsSync()) out.deleteSync(recursive: true);
+    // A part leaves the frames of the parts drawn before it.
+    if (part == null && out.existsSync()) out.deleteSync(recursive: true);
     out.createSync(recursive: true);
-    final r = await render(opendashDir, File('${build.path}/packs/${b.file}').absolute.path, out.absolute.path);
+    if (part != null && part.count != partsOf(b.pack)) {
+      throw CatalogError('${b.entry.id} is drawn in ${partsOf(b.pack)} part(s), not ${part.count}');
+    }
+    final palettes = part == null ? _paletteIds(b.pack) : palettesOfPart(b.pack, part.index);
+    final r = await render(opendashDir, File('${build.path}/packs/${b.file}').absolute.path, out.absolute.path, part == null ? '' : scenesOf(palettes));
     final refusals = File('${out.path}/refusals.txt');
     final said = refusals.existsSync() ? refusals.readAsStringSync().trim() : '';
     if (r.exitCode != 0 || said.isNotEmpty) {
       throw CatalogError('${b.entry.id}: OpenDash refuses it or could not draw it.\n${said.isNotEmpty ? said : r.output}');
     }
-    File('${previews.path}/${b.previewFile}').writeAsBytesSync(previewFrom(out, b.pack));
+    // A pattern that matched nothing passes having drawn nothing: every
+    // palette asked for must have left its parked scene.
+    for (final palette in palettes) {
+      final parked = File('${out.path}/1280x768-${_fileName(palette)}-parked.png');
+      if (!parked.existsSync()) throw CatalogError('${b.entry.id}: the renderer drew nothing in the palette "$palette" (no ${parked.path})');
+    }
+    if (palettes.contains(_previewPalette(b.pack))) {
+      File('${previews.path}/${b.previewFile}').writeAsBytesSync(previewFrom(out, b.pack));
+    }
   }
+}
+
+/// The palette a pack's preview is drawn in: its first dark one, else its first.
+String _previewPalette(Map<String, Object?> pack) {
+  final palettes = (pack['palettes'] as List).cast<Map<String, Object?>>();
+  return '${palettes.firstWhere((p) => p['light'] != true, orElse: () => palettes.first)['id']}';
 }
 
 /// The parked scene on the 1280x768 panel, in the pack's first dark palette
 /// (else its first), at 400x240: what the scooter draws, never a picture the
 /// author chose.
 Uint8List previewFrom(Directory render, Map<String, Object?> pack) {
-  final palettes = (pack['palettes'] as List).cast<Map<String, Object?>>();
-  final palette = palettes.firstWhere((p) => p['light'] != true, orElse: () => palettes.first)['id'];
-  final file = File('${render.path}/1280x768-${_fileName('$palette')}-parked.png');
+  final file = File('${render.path}/1280x768-${_fileName(_previewPalette(pack))}-parked.png');
   if (!file.existsSync()) throw CatalogError('${pack['id']}: the renderer wrote no ${file.path}');
   final frame = img.decodePng(file.readAsBytesSync());
   if (frame == null) throw CatalogError('${file.path} is not a PNG');
