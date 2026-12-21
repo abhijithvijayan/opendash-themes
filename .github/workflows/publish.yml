@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      packs: ${{ steps.packs.outputs.packs }}
+      jobs: ${{ steps.packs.outputs.jobs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -84,9 +84,11 @@ jobs:
           dart pub get
           dart run bin/gallery.dart assemble $PUBLISHED
 
-      - name: The packs to draw
+      # A job a pack; a pack with many palettes (a picture set) in parts.
+      - name: The jobs that draw the packs
         id: packs
-        run: echo "packs=$(jq -c '[.[].id]' build/manifest.json)" >> "$GITHUB_OUTPUT"
+        working-directory: tool
+        run: echo "jobs=$(dart run bin/gallery.dart jobs | tail -n 1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -98,16 +100,17 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # OpenDash's own check and renderer, a job a pack, side by side: the wait is
-  # the slowest pack's, not the sum of them all. No secret here.
+  # OpenDash's own check and renderer, a job a pack (or a part of a pack with
+  # many palettes), side by side: the wait is the slowest job's, not the sum
+  # of them all. No secret here.
   render:
-    name: render (${{ matrix.pack }})
+    name: render (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     needs: assemble
     strategy:
       matrix:
-        pack: ${{ fromJSON(needs.assemble.outputs.packs) }}
+        include: ${{ fromJSON(needs.assemble.outputs.jobs) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -135,19 +138,21 @@ jobs:
         working-directory: tool
         env:
           PACK: ${{ matrix.pack }}
+          PART: ${{ matrix.part }}
         run: |
           dart pub get
           # OpenDash's pubspec lists Classic and the migration packs it
           # bundles, generated from this repository and not in its git.
           ../_opendash/scripts/prepare-theme-migrations.sh "$GITHUB_WORKSPACE"
           (cd ../_opendash && flutter pub get)
-          dart run bin/gallery.dart check --only "$PACK" --opendash "$GITHUB_WORKSPACE/_opendash"
+          dart run bin/gallery.dart check --only "$PACK" ${PART:+--part "$PART"} --opendash "$GITHUB_WORKSPACE/_opendash"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: preview-${{ matrix.pack }}
+          name: preview-${{ matrix.name }}
           path: build/previews
-          if-no-files-found: error
+          # Of a pack drawn in parts, one part draws the preview.
+          if-no-files-found: ignore
           retention-days: 1
 
   # The site, from the assembled packs and every pack's preview. `site`

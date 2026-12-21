@@ -325,7 +325,7 @@ void main() {
       }, packs: {'dusk': pack('dusk')});
       final build = Directory('${d.path}/build');
       writeBuild((await assemble(d)).built, build);
-      await checkBuild(build, '/nowhere', render: (dir, packFile, out) async {
+      await checkBuild(build, '/nowhere', render: (dir, packFile, out, scenes) async {
         File('$out/refusals.txt').writeAsStringSync('');
         File('$out/1280x768-night-parked.png').writeAsBytesSync(png(1280, 768));
         return (exitCode: 0, output: '');
@@ -351,7 +351,7 @@ void main() {
       final build = Directory('${d.path}/build');
       writeBuild((await assemble(d)).built, build);
       final drawn = <String>[];
-      Future<void> run(String id) => checkBuild(build, '/nowhere', only: id, render: (dir, packFile, out) async {
+      Future<void> run(String id) => checkBuild(build, '/nowhere', only: id, render: (dir, packFile, out, scenes) async {
             drawn.add(out.split('/').last);
             File('$out/refusals.txt').writeAsStringSync('');
             File('$out/1280x768-night-parked.png').writeAsBytesSync(png(1280, 768));
@@ -368,11 +368,71 @@ void main() {
       await expectLater(run('nope'), throwsA(isA<CatalogError>().having((e) => e.message, 'message', contains('no pack "nope"'))));
     });
 
+    test('a pack with many palettes is drawn in parts, two palettes a job, and none is left out', () async {
+      Map<String, Object?> sets(String id) => pack(id)
+        ..['palettes'] = [
+          for (final n in ['Set1 Day', 'set1-night', 'set2-day', 'set2-night', 'set3-day'])
+            {'id': n, 'light': n.toLowerCase().endsWith('day'), 'colors': {}},
+        ];
+      final d = fakeRepo({
+        'dusk.json': jsonEncode({'kind': 'hosted', 'id': 'dusk', 'version': 1}),
+        'vistas.json': jsonEncode({'kind': 'hosted', 'id': 'vistas', 'version': 1}),
+      }, packs: {'dusk': pack('dusk'), 'vistas': sets('vistas')});
+      final build = Directory('${d.path}/build');
+      writeBuild((await assemble(d)).built, build);
+      expect(checkJobs(readBuild(build)), [
+        {'pack': 'dusk', 'part': '', 'name': 'dusk'},
+        {'pack': 'vistas', 'part': '1/3', 'name': 'vistas-1of3'},
+        {'pack': 'vistas', 'part': '2/3', 'name': 'vistas-2of3'},
+        {'pack': 'vistas', 'part': '3/3', 'name': 'vistas-3of3'},
+      ]);
+
+      // OpenDash's renderer, stood in for: every frame whose name the pattern matches.
+      const frames = ['set1-day', 'set1-night', 'set2-day', 'set2-night', 'set3-day'];
+      final asked = <String>[];
+      Future<void> run(String part, {bool draws = true}) => checkBuild(build, '/nowhere', only: 'vistas', part: parsePart(part), render: (dir, packFile, out, scenes) async {
+            asked.add(scenes);
+            File('$out/refusals.txt').writeAsStringSync('');
+            for (final panel in ['1280x768', '800x480']) {
+              for (final f in frames) {
+                for (final scene in ['parked', 'riding']) {
+                  final name = '$panel-$f-$scene';
+                  if (draws && RegExp(scenes).hasMatch(name)) File('$out/$name.png').writeAsBytesSync(png(1280, 768));
+                }
+              }
+            }
+            return (exitCode: 0, output: '');
+          });
+      List<String> drawn() => [for (final f in Directory('${build.path}/render/vistas').listSync()) if (f.path.endsWith('.png')) f.uri.pathSegments.last]..sort();
+      File preview() => File('${build.path}/previews/vistas-1.png');
+
+      // The preview is of the first dark palette, set1-night: part 1's.
+      await run('2/3');
+      expect(drawn(), hasLength(8));
+      expect(preview().existsSync(), isFalse);
+      await run('3/3');
+      await run('1/3');
+      expect(preview().existsSync(), isTrue);
+      expect(asked, ['^[0-9]+x[0-9]+-(?:set2-day|set2-night)-', '^[0-9]+x[0-9]+-(?:set3-day)-', '^[0-9]+x[0-9]+-(?:set1-day|set1-night)-']);
+      // Between them, every frame once: a part keeps what the others drew.
+      expect(drawn(), hasLength(2 * 5 * 2));
+
+      // A renderer that drew nothing for a palette is not a pass.
+      await expectLater(run('2/3', draws: false).then((_) => Directory('${build.path}/render/vistas').deleteSync(recursive: true)), completes);
+      await expectLater(run('2/3', draws: false), throwsA(isA<CatalogError>().having((e) => e.message, 'message', contains('drew nothing in the palette "set2-day"'))));
+      // Parts are the pack's own count, and of one pack.
+      await expectLater(run('1/2'), throwsA(isA<CatalogError>().having((e) => e.message, 'message', contains('3 part(s), not 2'))));
+      await expectLater(checkBuild(build, '/nowhere', part: parsePart('1/3')), throwsA(isA<CatalogError>()));
+      for (final bad in ['0/3', '4/3', '2', 'a/b']) {
+        expect(() => parsePart(bad), throwsA(isA<CatalogError>()), reason: bad);
+      }
+    });
+
     test('a pack OpenDash refuses stops the run with its refusals', () async {
       final d = fakeRepo({'dusk.json': jsonEncode({'kind': 'hosted', 'id': 'dusk', 'version': 1})}, packs: {'dusk': pack('dusk')});
       final build = Directory('${d.path}/build');
       writeBuild((await assemble(d)).built, build);
-      final run = checkBuild(build, '/nowhere', render: (dir, packFile, out) async {
+      final run = checkBuild(build, '/nowhere', render: (dir, packFile, out, scenes) async {
         File('$out/refusals.txt').writeAsStringSync('dash.elements[0]: text below the floor');
         return (exitCode: 1, output: '');
       });
