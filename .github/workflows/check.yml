@@ -24,7 +24,7 @@ env:
   # The OpenDash whose check decides. A commit, not a branch: a pull request
   # is judged by a fixed check, and raising it is a deliberate change here.
   OPENDASH_REPO: abhijithvijayan/opendash
-  OPENDASH_REF: 690d6e272f787eded4a7b81251c8a4228873197c # OpenDash main: picture sets, a lock palette per appearance, the lock that follows the picture
+  OPENDASH_REF: cb75af9ef866ac87fb50673ef00d62dfb49bd6b5 # OpenDash 0.6.0-beta.39: a picture that is the same day and night
   # OpenDash's tests find the packs here: they run from _opendash/, not a
   # sibling checkout.
   OPENDASH_THEME_PACKS: ${{ github.workspace }}/build/packs
