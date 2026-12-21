@@ -3,6 +3,7 @@
 //   validate [--published <index.json>]   catalogue, packing, linked fetches, licences
 //   assemble [--published <index.json>]   the same, written to build/
 //   check --opendash <dir>                OpenDash's check and renderer on build/ (OPENDASH_DIR also works)
+//         [--only <id>]                   that pack alone: CI runs one job a pack, side by side
 //   site [--published <index.json>]       site/themes/v1/ and site/system/ from build/ and system/
 //   sign                                  index.json.sig (GALLERY_SIGNING_KEY: PEM; GALLERY_PUBLIC_KEY: base64)
 //   key-info                              the public key and space of GALLERY_SIGNING_KEY
@@ -51,8 +52,9 @@ Future<void> main(List<String> args) async {
         if (args.first == 'assemble') writeBuild(r.built, build);
       case 'check':
         await prepareOpenDash(opendash(), root);
-        await checkBuild(build, opendash());
-        stdout.writeln('every pack passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
+        final only = opt('--only');
+        await checkBuild(build, opendash(), only: only);
+        stdout.writeln('${only ?? 'every pack'} passed OpenDash\'s check; frames in build/render/, previews in build/previews/');
       case 'site':
         final p = published();
         writeSite(readBuild(build), Directory('${build.path}/previews'), Directory('${root.path}/site'),

@@ -149,6 +149,8 @@ The keys of each object in a pack. A key not listed here is refused, and the who
 | Key | Required | Takes |
 |---|---|---|
 | `dark` |  | an object |
+| `gradient` |  | text |
+| `image` |  | text |
 | `light` |  | an object |
 
 ### `background.gradient`
@@ -165,7 +167,9 @@ The keys of each object in a pack. A key not listed here is refused, and the who
 | Key | Required | Takes |
 |---|---|---|
 | `dark` |  | an object |
+| `gradient` |  | text |
 | `id` | yes | text of the form `^[a-z][a-zA-Z0-9-]{0,23}$` |
+| `image` |  | text |
 | `light` |  | an object |
 | `name` | yes | text, at most 24 characters |
 | `palette` |  | a palette, by id |

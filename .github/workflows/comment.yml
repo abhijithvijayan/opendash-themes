@@ -1,5 +1,5 @@
 # Posts the result of Check on its pull request: what was checked, any
-# refusals, and where the rendered scenes are (the run's "scenes" artifact).
+# refusals, and where the rendered scenes are (the run's "scenes-<theme>" artifacts).
 #
 # Runs from main (workflow_run), so it may comment, and therefore touches
 # nothing of the pull request but its summary artifact, read as data: the
@@ -42,9 +42,9 @@ jobs:
           [ -n "$PR" ] || { echo "no pull request number"; exit 1; }
           {
             if [ "$CONCLUSION" = success ]; then
-              echo "**Passed OpenDash's check.** Every scene, on both panels and every palette, is in the \`scenes\` artifact of [the run]($RUN_URL)."
+              echo "**Passed OpenDash's check.** Every scene, on both panels and every palette, is in the \`scenes-<theme>\` artifacts of [the run]($RUN_URL)."
             else
-              echo "**Not passed** ($CONCLUSION). See [the run]($RUN_URL); the scenes drawn so far are in its \`scenes\` artifact."
+              echo "**Not passed** ($CONCLUSION). See [the run]($RUN_URL); the scenes drawn so far are in its \`scenes-<theme>\` artifacts."
             fi
             echo
             head -c 6000 _summary/body.md 2>/dev/null

@@ -342,6 +342,32 @@ void main() {
       expect(await verifyBytes(File('$v1/index.json').readAsBytesSync(), File('$v1/index.json.sig').readAsStringSync(), key.pub), isTrue);
     });
 
+    test('checked one pack at a time: a site needs every pack drawn', () async {
+      const ids = ['dusk', 'dawn', 'noon'];
+      final d = fakeRepo(
+        {for (final id in ids) '$id.json': jsonEncode({'kind': 'hosted', 'id': id, 'version': 1})},
+        packs: {for (final id in ids) id: pack(id)},
+      );
+      final build = Directory('${d.path}/build');
+      writeBuild((await assemble(d)).built, build);
+      final drawn = <String>[];
+      Future<void> run(String id) => checkBuild(build, '/nowhere', only: id, render: (dir, packFile, out) async {
+            drawn.add(out.split('/').last);
+            File('$out/refusals.txt').writeAsStringSync('');
+            File('$out/1280x768-night-parked.png').writeAsBytesSync(png(1280, 768));
+            return (exitCode: 0, output: '');
+          });
+      void site() => writeSite(readBuild(build), Directory('${build.path}/previews'), Directory('${d.path}/site'), publishedIssued: 0);
+      await run('dusk');
+      await run('dawn');
+      expect(drawn, ['dusk', 'dawn']);
+      // One pack is still undrawn, so nothing is published.
+      expect(site, throwsA(isA<CatalogError>().having((e) => e.message, 'message', contains('noon: no preview'))));
+      await run('noon');
+      site();
+      await expectLater(run('nope'), throwsA(isA<CatalogError>().having((e) => e.message, 'message', contains('no pack "nope"'))));
+    });
+
     test('a pack OpenDash refuses stops the run with its refusals', () async {
       final d = fakeRepo({'dusk.json': jsonEncode({'kind': 'hosted', 'id': 'dusk', 'version': 1})}, packs: {'dusk': pack('dusk')});
       final build = Directory('${d.path}/build');
