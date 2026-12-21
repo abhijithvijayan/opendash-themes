@@ -195,7 +195,10 @@ void main() {
       markTestSkipped('give --dart-define=OUT=<facts.json>');
       return;
     }
-    final sources = Directory('lib/theme_pack').listSync().whereType<File>().where((f) => f.path.endsWith('.dart'));
+    // By name: a folder is listed in whatever order the file system keeps,
+    // and the page must come out the same on every machine.
+    final sources = Directory('lib/theme_pack').listSync().whereType<File>().where((f) => f.path.endsWith('.dart')).toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
     final words = <String>{
       for (final f in sources)
         for (final m in RegExp(r'''['"]([a-z][A-Za-z0-9]{0,31})['"]''').allMatches(f.readAsStringSync())) m[1]!,
