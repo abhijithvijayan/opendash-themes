@@ -249,12 +249,15 @@ Future<void> prepareOpenDash(String opendashDir, Directory root) async {
   }
 }
 
-/// OpenDash's check and renderer on every pack of the build in [build];
-/// the frames go to build/render/<id>/, a 400x240 preview of each to
+/// OpenDash's check and renderer on every pack of the build in [build], or
+/// on the pack [only] alone (CI draws each pack in a job of its own, side by
+/// side); the frames go to build/render/<id>/, a 400x240 preview of each to
 /// build/previews/. Throws with the refusals of the first pack refused.
-Future<void> checkBuild(Directory build, String opendashDir, {Renderer render = flutterRender}) async {
+Future<void> checkBuild(Directory build, String opendashDir, {Renderer render = flutterRender, String? only}) async {
   final previews = Directory('${build.path}/previews')..createSync(recursive: true);
-  for (final b in readBuild(build)) {
+  final packs = [for (final b in readBuild(build)) if (only == null || b.entry.id == only) b];
+  if (packs.isEmpty) throw CatalogError(only == null ? 'the build holds no pack' : 'the build holds no pack "$only"');
+  for (final b in packs) {
     final out = Directory('${build.path}/render/${b.entry.id}');
     if (out.existsSync()) out.deleteSync(recursive: true);
     out.createSync(recursive: true);
