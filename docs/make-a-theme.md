@@ -211,6 +211,7 @@ A theme can offer up to 8 backgrounds and let the rider pick one in Settings. Ea
 - Use `backgrounds` instead of `background`, never both.
 - `id` names the background (letters, digits, `-`); `name` (up to 24 characters) is what the rider sees.
 - `palette` pairs it with its palettes: one id in a theme with only dark or only light palettes (`"palette": "night"`), and `{"dark": ..., "light": ...}` in a theme with both. Name a palette on every background or on none.
+- In a theme with both, one id makes a picture that is the same day and night: a night sky paired with a dark palette alone stays dark by day (`"palette": "night"`). This needs OpenDash after 0.6.0-beta.38.
 - The theme starts on the first background, in its palettes.
 - A picture is judged only under the palettes it is paired with: a light picture paired with a light palette is never checked against your dark one.
 
@@ -415,7 +416,6 @@ Even OpenDash's strongest frosted glass cannot make that colour readable on that
 
 ```
 badValue at backgrounds: Name a palette on every background or on none: the rider picks one or the other.
-badValue at backgrounds[0].palette: This theme has light and dark palettes: name one of each, {"dark": id, "light": id}.
 badValue at backgrounds[1].palette.dark: "day" is a light palette.
 ```
 

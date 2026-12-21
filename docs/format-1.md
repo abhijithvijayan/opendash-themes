@@ -44,11 +44,11 @@ Every element: `kind`, `rect [x,y,w,h]`, `when?`, `entrance?` (none|fade|sweep).
 
 ## Picture sets
 
-A pack may offer up to 8 `backgrounds`, each a picture with its own palettes: `palette` is one id in a one-sided pack, else `{dark, light}` (a light palette for `light`, a dark one for `dark`). Name a palette on every background or on none. The rider picks a picture in Settings and its palettes come with it; the theme starts on the first background's. A picture is drawn, and judged, only under the palettes it is paired with. Up to 8 pictures and 4 MB in all.
+A pack may offer up to 8 `backgrounds`, each a picture with its own palettes: `palette` is `{dark, light}` (a light palette for `light`, a dark one for `dark`) or one id. One id is all a one-sided pack can say; in a pack with both sides it is a picture that is the same day and night (a night sky stays dark by day): auto theme does not switch it, and Light or Dark is refused where the picture has no such side. Name a palette on every background or on none. The rider picks a picture in Settings and its palettes come with it; the theme starts on the first background's. A picture is drawn, and judged, only under the palettes it is paired with. Up to 8 pictures and 4 MB in all.
 
 With no `lock.background`, the lock screen shows the picture the rider picked: under the palette on screen, the chosen picture if it is paired with it, else the first that is, else the ink. The lock's palette is the picture's own for the appearance, or `host.lock.palette` when the pack sets one (a layout pack only); every picture is then judged on the lock layout under exactly the palettes it can appear under there, as strictly as on the dash. A pack with its own `lock.background` keeps it whatever the rider picks. A rider's own lock picture, where `ownPicture` allows it, still wins.
 
-`backgrounds[].palette` is in OpenDash after 0.6.0-beta.21, and the lock following the picture comes with it: an older OpenDash refuses the pack as needing a newer one. Set `minOpenDash` to the build of the first release that has them so the gallery does not offer the pack to older ones.
+One id in a pack with both sides is in OpenDash after 0.6.0-beta.38 (build 59989). `backgrounds[].palette` is in OpenDash after 0.6.0-beta.21, and the lock following the picture comes with it: an older OpenDash refuses the pack as needing a newer one. Set `minOpenDash` to the build of the first release that has them so the gallery does not offer the pack to older ones.
 
 ## Caps
 
