@@ -59,7 +59,7 @@
    }
   ]
  },
- "minOpenDash": 59972,
+ "minOpenDash": 59989,
  "appearance": "both",
  "palettes": [
   {
@@ -288,10 +288,7 @@
    "id": "city",
    "name": "City lights",
    "image": "city",
-   "palette": {
-    "dark": "set1-night",
-    "light": "set1-day"
-   }
+   "palette": "set1-night"
   },
   {
    "id": "forest",
@@ -315,10 +312,7 @@
    "id": "milkyway",
    "name": "Milky Way",
    "image": "milkyway",
-   "palette": {
-    "dark": "set1-night",
-    "light": "set1-day"
-   }
+   "palette": "set1-night"
   },
   {
    "id": "munnar",
